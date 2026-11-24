@@ -1,3 +1,8 @@
+## 2026-11-24: Guobei fold 3 trained; GPUs busy with other users; eval resubmitted
+- Job 30340 (Guobei fold 3; GPU 1; 2 h 30 min, exit 0) added to results/compute_log.csv. Guobei folds 0-4 are all trained; Guobei "all" (30348) at epoch 88.
+- Since about 16:43 neither GPU is idle under the selection rule: GPU 1 is used by another user's job (30371, about 20 GB, high utilisation) and GPU 0 by our 30348 plus other users' processes. Our waiting jobs (30341 Wangjialing fold 0, then its chain) recheck every 2 min for up to 8 h.
+- Job 30365 (fold-0 eval rerun) waited 3 h 20 min without getting an idle GPU and would have hit its 4 h walltime: cancelled (qdel) and resubmitted as 30393 with walltime 12 h (code/eval_detector.sh default changed to 12 h). 30365 added to the ledger as cancelled.
+
 ## 2026-11-24: Git repository; Guobei folds 2 and 4 trained
 - Git initialised (branch main) with .gitignore per DECISIONS.md "Code repository on GitHub"; remote origin = private GitHub repository belt-foreign-object-detection. SSH key ~/.ssh/id_ed25519_github created by the owner and registered on GitHub; ~/.ssh/config uses it for github.com only. Authentication test OK. Commits are made as the owner only (no co-author line). History before today is reconstructed as 10 stage commits (files at their current versions; commit times are real).
 - Job 30347 (Guobei fold 4; rachel-gpu GPU 0, shared with other users' processes; 3 h 0 min 58 s, exit 0) and job 30339 (Guobei fold 2; GPU 1; 1 h 54 min, exit 0) added to results/compute_log.csv.

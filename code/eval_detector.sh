@@ -2,7 +2,7 @@
 #PBS -N eval-det
 #PBS -q gpu
 #PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
-#PBS -l walltime=04:00:00
+#PBS -l walltime=12:00:00
 #PBS -j oe
 # Usage: qsub -o logs/eval_detector_<run>__<set>.out -v RUN=guobei_fold0_yolo11s,SET=fold0_val code/eval_detector.sh
 set -euo pipefail
