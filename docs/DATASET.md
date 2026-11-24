@@ -110,3 +110,6 @@ Totals match the counts in the STRATUM-Seg paper (2026).
 - Dropped: Wangjialing buffer 160; duplicates 3,316 (Guobei val 3,293; Wangjialing train 15, val 8); misaligned 278 (Guobei train).
 - Thresholds and model selection use grouped cross-validation over train + val with results/copy_groups.csv (DECISIONS.md, 2026-11-24).
 - Box counts for the cells left blank above (code/count_kept_boxes.py, same manifest): Guobei train coal 13,505, gangue 246,089; Guobei val coal 312, gangue 12,590; Wangjialing train coal 1,054, gangue 1,137; Wangjialing val coal 87, gangue 133. Guobei train counts include its within-train repeats (5-7 copies per scene).
+
+## Licence (checked 2026-11-24 on the Zenodo record pages)
+- DsCGF-1 (record 13268358, DOI 10.5281/zenodo.13268358) and DsCGF-2/-4/-5 (record 13255355, DOI 10.5281/zenodo.13255355): Creative Commons Attribution 4.0 International (CC BY 4.0). Authors: Lv, Ziqi; Wang, Weidong; Xu, Zhiqiang (2024). Only condition stated: appropriate credit. Frames may be shown in the report and paper with a citation of both DOIs and the licence.

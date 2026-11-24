@@ -223,3 +223,11 @@ Each entry records the date, the decision, and the reason.
 - Decision (project owner): the project is pushed to a private GitHub repository. Tracked: code, docs (text only), CLAUDE.md, lock files, small helper scripts, and small result tables (split manifest, CV folds, copy groups, duplicate list, label checks, YOLO frame list, compute ledger, detector evaluation JSON). Not tracked (.gitignore): datasets and zips, crops, data_yolo, environments, weights, runs, logs, all images (every image is a dataset frame or crop), results/crop_index.csv (55 MB), frame hashes and nearest-frame tables, per-detection CSVs.
 - Reason: code and the research record are versioned; data stays on the cluster. The result tables derive from DsCGF labels; check the dataset licence before making the repository public.
 - Credentials: an SSH key the owner creates and registers with GitHub; no token or key is stored in the project.
+
+## 2026-11-24: Example figures for the report and paper (two-stage detection then classification)
+- Decision (project owner: "approve figures"):
+  1. Pipeline figure, one frame, four panels: input; stage 1 class-agnostic detections; strip of crops sent to the classifiers with SVM-A foreign_object score and SVM-B coal/gangue label; final output (coal yellow, gangue green, foreign_object alarm red; missed labelled objects dashed).
+  2. Example gallery, every frame chosen by a fixed rule, not by eye: 2 random test frames per site containing a foreign_object (recorded seed); the highest-confidence correct foreign_object alarm per site; one missed foreign_object per site; the highest-scoring false alarm per site; a belt-edge false alarm if any; one object caught only under rule B; the same categories for the cross-site models.
+  3. Gallery frames come from test, with the final models, after the single test evaluation; each caption states its selection rule; failures are shown next to successes. Credit on every figure: "Images: DsCGF (Lv, Wang & Xu, 2024), CC BY 4.0" (DOIs 10.5281/zenodo.13268358, 10.5281/zenodo.13255355; DATASET.md).
+  4. code/make_figures.py draws all figures from saved results (reproducible); outputs in results/figures/, not tracked in git (dataset frames). Built once the classifiers exist.
+- Reason: the report needs visual examples of both stages; fixed selection rules avoid cherry-picking.
