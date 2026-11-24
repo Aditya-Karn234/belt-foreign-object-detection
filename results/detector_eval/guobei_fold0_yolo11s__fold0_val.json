@@ -20,7 +20,7 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 95995,
+     "found": 95994,
      "recall": 0.9871,
      "distinct": 13893,
      "distinct_found": 13733,
@@ -53,8 +53,8 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 95661,
-     "recall": 0.9837,
+     "found": 95660,
+     "recall": 0.9836,
      "distinct": 13893,
      "distinct_found": 13693,
      "distinct_recall": 0.9856
@@ -86,7 +86,7 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 95510,
+     "found": 95509,
      "recall": 0.9821,
      "distinct": 13893,
      "distinct_found": 13671,
@@ -103,7 +103,7 @@
     "dets_per_frame": {
      "matched": 42.69,
      "on_unknown": 1.98,
-     "background": 2.63,
+     "background": 2.64,
      "ambiguous": 4.17
     }
    },
@@ -119,8 +119,8 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 95282,
-     "recall": 0.9798,
+     "found": 95281,
+     "recall": 0.9797,
      "distinct": 13893,
      "distinct_found": 13636,
      "distinct_recall": 0.9815
@@ -152,7 +152,7 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 95024,
+     "found": 95023,
      "recall": 0.9771,
      "distinct": 13893,
      "distinct_found": 13600,
@@ -169,7 +169,7 @@
     "dets_per_frame": {
      "matched": 42.46,
      "on_unknown": 1.97,
-     "background": 1.72,
+     "background": 1.73,
      "ambiguous": 2.36
     }
    },
@@ -185,7 +185,7 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 94727,
+     "found": 94726,
      "recall": 0.974,
      "distinct": 13893,
      "distinct_found": 13571,
@@ -218,7 +218,7 @@
     },
     "gangue": {
      "boxes": 97251,
-     "found": 93917,
+     "found": 93916,
      "recall": 0.9657,
      "distinct": 13893,
      "distinct_found": 13446,
@@ -304,7 +304,7 @@
      "matched": 43.08,
      "on_unknown": 1.98,
      "background": 3.32,
-     "ambiguous": 5.29
+     "ambiguous": 5.28
     }
    },
    {
@@ -336,7 +336,7 @@
     "dets_per_frame": {
      "matched": 43.01,
      "on_unknown": 1.98,
-     "background": 2.63,
+     "background": 2.64,
      "ambiguous": 3.84
     }
    },
@@ -402,7 +402,7 @@
     "dets_per_frame": {
      "matched": 42.77,
      "on_unknown": 1.98,
-     "background": 1.72,
+     "background": 1.73,
      "ambiguous": 2.04
     }
    },

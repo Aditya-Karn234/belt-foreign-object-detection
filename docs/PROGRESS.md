@@ -1,3 +1,8 @@
+## 2026-11-24: All Guobei detectors and Wangjialing folds 0-2 trained; scoring regression check passed; evaluations submitted
+- Ledger: 30348 Guobei "all" (4 h 13 min incl. waiting, exit 0), 30341/30342/30343 Wangjialing folds 0/1/2 (55 min, 25 min, 10 min wall incl. GPU waiting; exit 0), 30393 fold-0 eval rerun (4 min), 30412 score-only check (1 min 16 s, CPU).
+- Regression check (job 30393 online scoring vs job 30412 rescoring of the saved full-precision CSV): rule A and rule B results byte-identical; rule A also identical to the original job 30337 (gangue 95,509; foreign_object 175/210 at conf 0.01). Rescoring from saved detections is exact.
+- Held-out evaluations submitted (A and B, detector-only): 30413-30416 Guobei folds 1-4, 30417-30419 Wangjialing folds 0-2. Wangjialing fold 3 training (30344) at epoch 54; folds 4 and "all" queued.
+
 ## 2026-11-24: Guobei fold 3 trained; GPUs busy with other users; eval resubmitted
 - Job 30340 (Guobei fold 3; GPU 1; 2 h 30 min, exit 0) added to results/compute_log.csv. Guobei folds 0-4 are all trained; Guobei "all" (30348) at epoch 88.
 - Since about 16:43 neither GPU is idle under the selection rule: GPU 1 is used by another user's job (30371, about 20 GB, high utilisation) and GPU 0 by our 30348 plus other users' processes. Our waiting jobs (30341 Wangjialing fold 0, then its chain) recheck every 2 min for up to 8 h.
