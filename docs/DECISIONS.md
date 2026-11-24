@@ -231,3 +231,11 @@ Each entry records the date, the decision, and the reason.
   3. Gallery frames come from test, with the final models, after the single test evaluation; each caption states its selection rule; failures are shown next to successes. Credit on every figure: "Images: DsCGF (Lv, Wang & Xu, 2024), CC BY 4.0" (DOIs 10.5281/zenodo.13268358, 10.5281/zenodo.13255355; DATASET.md).
   4. code/make_figures.py draws all figures from saved results (reproducible); outputs in results/figures/, not tracked in git (dataset frames). Built once the classifiers exist.
 - Reason: the report needs visual examples of both stages; fixed selection rules avoid cherry-picking.
+
+## 2026-11-24: Embedding figures
+- Decision (project owner: "approve embedding figures"):
+  1. 2D maps of crop embeddings: t-SNE (main) and PCA (appendix check), per site and both sites together (marker by site). Classes: coal, gangue, foreign_object, background (detector false positives, including belt edges); distinguished by colour and marker shape.
+  2. Nearest-neighbour grids: a query crop and its 5-8 nearest crops in embedding space (for example a rod and its nearest belt-edge crops).
+  3. If the embedding model is fine-tuned: frozen vs fine-tuned maps side by side.
+- Rules: no SVM decision boundaries drawn on 2D projections; t-SNE seed, perplexity and iterations fixed before plotting and stated in the caption, with a note that t-SNE distances are not metric; points are out-of-fold crops (and test crops only after the final evaluation); sampling: all foreign_object crops plus a fixed-seed equal-size sample of coal, gangue and background; dataset credit as in the example-figure entry.
+- Implementation in code/make_figures.py, after the embedding model exists.
