@@ -1,0 +1,47 @@
+# Only code, docs and small result tables are tracked (owner decision 2026-11-24: private repo, tables included).
+
+# Datasets and anything derived from images
+DsCGF-1/
+WANGJIALING/
+*.zip
+crops/
+data_yolo/
+
+# Environments, weights, training outputs, job logs
+env/
+env311/
+weights/
+runs/
+runs_*/
+logs/
+__pycache__/
+*.pyc
+
+# Images (every image here is a dataset frame or crop)
+*.jpg
+*.jpeg
+*.png
+docs/figures/
+results/dup_montages/
+results/label_content_montages/
+
+# Large or per-detection result files (kept on the cluster)
+results/crop_index.csv
+results/frame_hashes.csv
+results/frame_nearest.csv
+results/detections/
+
+# Model files, caches, secrets
+*.pt
+*.pth
+*.onnx
+*.engine
+*.npy
+*.cache
+.env
+*.key
+*.pem
+id_*
+
+# Claude Code local settings
+.claude/settings.local.json
