@@ -1,3 +1,18 @@
+## 2026-11-24: All detectors trained; held-out evaluations for Guobei folds 0-4 and Wangjialing folds 0-2
+- Ledger: 30346 Wangjialing "all" (1 h 44 min incl. 1 h 28 min GPU wait, exit 0); evals 30413-30416 Guobei folds 1-4 (57 min, 2 h 04 min, 1 h 42 min, 1 h 00 min; mostly waiting for an idle GPU, 3,217-7,221 s); 30417-30419 Wangjialing folds 0-2 (about 20 s each). All exit 0.
+- Submitted: 30467/30468 evals for Wangjialing folds 3/4.
+- Foreign-object recall on each held-out fold at conf 0.001 (instances; distinct objects in brackets). Rule A is IoU 0.5; rule B is detector-only at IoA 0.5:
+  - Guobei fold 0: A 175/210 (25/30); B 210/210 (30/30).
+  - Guobei fold 1: A 30/65 (5/10); B 30/65 (5/10).
+  - Guobei fold 2: A 40/40 (8/8); B 40/40.
+  - Guobei fold 3: A 30/75 (6/15); B 75/75 (15/15).
+  - Guobei fold 4: A 74/109 (30/49); B 81/109 (37/49).
+  - Wangjialing fold 0: A 121/127; B 122/127.
+  - Wangjialing fold 1: A 95/95; B 95/95.
+  - Wangjialing fold 2: A 164/167; B 167/167.
+- Coal and gangue rule-A recall is at least 95.4% on every fold.
+- Open item: Guobei fold-1 misses (35/65) and part of fold-4's are not recovered by rule B, so they are not fragment cases. They need the planned audit (contact sheet) before anything is concluded.
+
 ## 2026-11-24: All Guobei detectors and Wangjialing folds 0-2 trained; scoring regression check passed; evaluations submitted
 - Ledger: 30348 Guobei "all" (4 h 13 min incl. waiting, exit 0), 30341/30342/30343 Wangjialing folds 0/1/2 (55 min, 25 min, 10 min wall incl. GPU waiting; exit 0), 30393 fold-0 eval rerun (4 min), 30412 score-only check (1 min 16 s, CPU).
 - Regression check (job 30393 online scoring vs job 30412 rescoring of the saved full-precision CSV): rule A and rule B results byte-identical; rule A also identical to the original job 30337 (gangue 95,509; foreign_object 175/210 at conf 0.01). Rescoring from saved detections is exact.

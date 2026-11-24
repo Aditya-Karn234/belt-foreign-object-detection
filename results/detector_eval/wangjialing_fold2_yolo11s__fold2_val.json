@@ -1,0 +1,919 @@
+{
+ "run": "wangjialing_fold2_yolo11s",
+ "set": "fold2_val",
+ "frames": 154,
+ "weights": "/home/jamimamul.10894/coal_gangue_detection_classification/runs/detector/wangjialing_fold2_yolo11s/weights/last.pt",
+ "imgsz": 1280,
+ "predict_wall_s": 6.8,
+ "frames_hitting_max_det": 0,
+ "by_iou": {
+  "0.5": [
+   {
+    "conf": 0.001,
+    "coal": {
+     "boxes": 245,
+     "found": 245,
+     "recall": 1.0,
+     "distinct": 245,
+     "distinct_found": 245,
+     "distinct_recall": 1.0
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 164,
+     "recall": 0.982,
+     "distinct": 167,
+     "distinct_found": 164,
+     "distinct_recall": 0.982
+    },
+    "dets_per_frame": {
+     "matched": 4.24,
+     "on_unknown": 0.7,
+     "background": 5.53,
+     "ambiguous": 4.32
+    }
+   },
+   {
+    "conf": 0.005,
+    "coal": {
+     "boxes": 245,
+     "found": 245,
+     "recall": 1.0,
+     "distinct": 245,
+     "distinct_found": 245,
+     "distinct_recall": 1.0
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 164,
+     "recall": 0.982,
+     "distinct": 167,
+     "distinct_found": 164,
+     "distinct_recall": 0.982
+    },
+    "dets_per_frame": {
+     "matched": 4.24,
+     "on_unknown": 0.69,
+     "background": 2.57,
+     "ambiguous": 2.46
+    }
+   },
+   {
+    "conf": 0.01,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 164,
+     "recall": 0.982,
+     "distinct": 167,
+     "distinct_found": 164,
+     "distinct_recall": 0.982
+    },
+    "dets_per_frame": {
+     "matched": 4.23,
+     "on_unknown": 0.69,
+     "background": 2.12,
+     "ambiguous": 2.01
+    }
+   },
+   {
+    "conf": 0.02,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 243,
+     "recall": 0.9959,
+     "distinct": 244,
+     "distinct_found": 243,
+     "distinct_recall": 0.9959
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 164,
+     "recall": 0.982,
+     "distinct": 167,
+     "distinct_found": 164,
+     "distinct_recall": 0.982
+    },
+    "dets_per_frame": {
+     "matched": 4.23,
+     "on_unknown": 0.69,
+     "background": 1.73,
+     "ambiguous": 1.68
+    }
+   },
+   {
+    "conf": 0.05,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 243,
+     "recall": 0.9959,
+     "distinct": 244,
+     "distinct_found": 243,
+     "distinct_recall": 0.9959
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 161,
+     "recall": 0.9641,
+     "distinct": 167,
+     "distinct_found": 161,
+     "distinct_recall": 0.9641
+    },
+    "dets_per_frame": {
+     "matched": 4.21,
+     "on_unknown": 0.69,
+     "background": 1.38,
+     "ambiguous": 1.41
+    }
+   },
+   {
+    "conf": 0.1,
+    "coal": {
+     "boxes": 245,
+     "found": 243,
+     "recall": 0.9918,
+     "distinct": 245,
+     "distinct_found": 243,
+     "distinct_recall": 0.9918
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 243,
+     "recall": 0.9959,
+     "distinct": 244,
+     "distinct_found": 243,
+     "distinct_recall": 0.9959
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 161,
+     "recall": 0.9641,
+     "distinct": 167,
+     "distinct_found": 161,
+     "distinct_recall": 0.9641
+    },
+    "dets_per_frame": {
+     "matched": 4.2,
+     "on_unknown": 0.68,
+     "background": 1.17,
+     "ambiguous": 1.21
+    }
+   },
+   {
+    "conf": 0.25,
+    "coal": {
+     "boxes": 245,
+     "found": 242,
+     "recall": 0.9878,
+     "distinct": 245,
+     "distinct_found": 242,
+     "distinct_recall": 0.9878
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 242,
+     "recall": 0.9918,
+     "distinct": 244,
+     "distinct_found": 242,
+     "distinct_recall": 0.9918
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 159,
+     "recall": 0.9521,
+     "distinct": 167,
+     "distinct_found": 159,
+     "distinct_recall": 0.9521
+    },
+    "dets_per_frame": {
+     "matched": 4.18,
+     "on_unknown": 0.67,
+     "background": 0.88,
+     "ambiguous": 0.82
+    }
+   }
+  ],
+  "0.3": [
+   {
+    "conf": 0.001,
+    "coal": {
+     "boxes": 245,
+     "found": 245,
+     "recall": 1.0,
+     "distinct": 245,
+     "distinct_found": 245,
+     "distinct_recall": 1.0
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.26,
+     "on_unknown": 0.7,
+     "background": 5.53,
+     "ambiguous": 4.31
+    }
+   },
+   {
+    "conf": 0.005,
+    "coal": {
+     "boxes": 245,
+     "found": 245,
+     "recall": 1.0,
+     "distinct": 245,
+     "distinct_found": 245,
+     "distinct_recall": 1.0
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.26,
+     "on_unknown": 0.69,
+     "background": 2.57,
+     "ambiguous": 2.44
+    }
+   },
+   {
+    "conf": 0.01,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.25,
+     "on_unknown": 0.69,
+     "background": 2.12,
+     "ambiguous": 1.99
+    }
+   },
+   {
+    "conf": 0.02,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.25,
+     "on_unknown": 0.69,
+     "background": 1.73,
+     "ambiguous": 1.66
+    }
+   },
+   {
+    "conf": 0.05,
+    "coal": {
+     "boxes": 245,
+     "found": 244,
+     "recall": 0.9959,
+     "distinct": 245,
+     "distinct_found": 244,
+     "distinct_recall": 0.9959
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.25,
+     "on_unknown": 0.69,
+     "background": 1.38,
+     "ambiguous": 1.36
+    }
+   },
+   {
+    "conf": 0.1,
+    "coal": {
+     "boxes": 245,
+     "found": 243,
+     "recall": 0.9918,
+     "distinct": 245,
+     "distinct_found": 243,
+     "distinct_recall": 0.9918
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 167,
+     "recall": 1.0,
+     "distinct": 167,
+     "distinct_found": 167,
+     "distinct_recall": 1.0
+    },
+    "dets_per_frame": {
+     "matched": 4.25,
+     "on_unknown": 0.68,
+     "background": 1.17,
+     "ambiguous": 1.16
+    }
+   },
+   {
+    "conf": 0.25,
+    "coal": {
+     "boxes": 245,
+     "found": 242,
+     "recall": 0.9878,
+     "distinct": 245,
+     "distinct_found": 242,
+     "distinct_recall": 0.9878
+    },
+    "gangue": {
+     "boxes": 244,
+     "found": 244,
+     "recall": 1.0,
+     "distinct": 244,
+     "distinct_found": 244,
+     "distinct_recall": 1.0
+    },
+    "foreign_object": {
+     "boxes": 167,
+     "found": 165,
+     "recall": 0.988,
+     "distinct": 167,
+     "distinct_found": 165,
+     "distinct_recall": 0.988
+    },
+    "dets_per_frame": {
+     "matched": 4.23,
+     "on_unknown": 0.67,
+     "background": 0.88,
+     "ambiguous": 0.77
+    }
+   }
+  ]
+ },
+ "rule_b": {
+  "ioa_0.5": [
+   {
+    "conf": 0.001,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 178,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ]
+    ]
+   },
+   {
+    "conf": 0.005,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 91,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ]
+    ]
+   },
+   {
+    "conf": 0.01,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 75,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ]
+    ]
+   },
+   {
+    "conf": 0.02,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 63,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ]
+    ]
+   },
+   {
+    "conf": 0.05,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 167,
+    "fragment_crops": 51,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ],
+     [
+      484,
+      99,
+      33,
+      1044,
+      229
+     ],
+     [
+      485,
+      83,
+      176,
+      1047,
+      382
+     ],
+     [
+      486,
+      101,
+      632,
+      1054,
+      851
+     ]
+    ]
+   },
+   {
+    "conf": 0.1,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 167,
+    "fragment_crops": 40,
+    "B_only": [
+     [
+      352,
+      239,
+      208,
+      1351,
+      241
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ],
+     [
+      484,
+      99,
+      33,
+      1044,
+      229
+     ],
+     [
+      485,
+      83,
+      176,
+      1047,
+      382
+     ],
+     [
+      486,
+      101,
+      632,
+      1054,
+      851
+     ]
+    ]
+   },
+   {
+    "conf": 0.25,
+    "fo_boxes": 167,
+    "A_found": 159,
+    "B_caught": 165,
+    "distinct": 167,
+    "A_distinct": 159,
+    "B_distinct": 165,
+    "fragment_crops": 33,
+    "B_only": [
+     [
+      345,
+      395,
+      290,
+      1429,
+      1022
+     ],
+     [
+      353,
+      247,
+      573,
+      1356,
+      605
+     ],
+     [
+      358,
+      284,
+      382,
+      1439,
+      843
+     ],
+     [
+      484,
+      99,
+      33,
+      1044,
+      229
+     ],
+     [
+      485,
+      83,
+      176,
+      1047,
+      382
+     ],
+     [
+      486,
+      101,
+      632,
+      1054,
+      851
+     ]
+    ]
+   }
+  ],
+  "ioa_0.3": [
+   {
+    "conf": 0.001,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 276
+   },
+   {
+    "conf": 0.005,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 142
+   },
+   {
+    "conf": 0.01,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 114
+   },
+   {
+    "conf": 0.02,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 93
+   },
+   {
+    "conf": 0.05,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 167,
+    "fragment_crops": 72
+   },
+   {
+    "conf": 0.1,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 167,
+    "fragment_crops": 56
+   },
+   {
+    "conf": 0.25,
+    "fo_boxes": 167,
+    "A_found": 159,
+    "B_caught": 165,
+    "distinct": 167,
+    "A_distinct": 159,
+    "B_distinct": 165,
+    "fragment_crops": 37
+   }
+  ],
+  "ioa_0.7": [
+   {
+    "conf": 0.001,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 127
+   },
+   {
+    "conf": 0.005,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 64
+   },
+   {
+    "conf": 0.01,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 167,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 167,
+    "fragment_crops": 55
+   },
+   {
+    "conf": 0.02,
+    "fo_boxes": 167,
+    "A_found": 164,
+    "B_caught": 166,
+    "distinct": 167,
+    "A_distinct": 164,
+    "B_distinct": 166,
+    "fragment_crops": 48
+   },
+   {
+    "conf": 0.05,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 166,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 166,
+    "fragment_crops": 39
+   },
+   {
+    "conf": 0.1,
+    "fo_boxes": 167,
+    "A_found": 161,
+    "B_caught": 165,
+    "distinct": 167,
+    "A_distinct": 161,
+    "B_distinct": 165,
+    "fragment_crops": 32
+   },
+   {
+    "conf": 0.25,
+    "fo_boxes": 167,
+    "A_found": 159,
+    "B_caught": 164,
+    "distinct": 167,
+    "A_distinct": 159,
+    "B_distinct": 164,
+    "fragment_crops": 30
+   }
+  ]
+ }
+}
