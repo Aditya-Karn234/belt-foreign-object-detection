@@ -1,3 +1,7 @@
+## 2026-11-25: Guobei DINOv2 embeddings moved to a faster node; python-docx installed
+- Job 30646 (node n6) cancelled by us after about 16 min: about 1 core of work in 40 allocated, cause not established (n5 and n7 jobs also slow, n3 and n4 normal). Resubmitted as 30652 (16 cores, node n4). 30647 (ResNet-50, n7) left running.
+- python-docx 1.2.0 (with lxml 6.1.3) installed into env311 from the login node; lock file updated; torch and timm versions unchanged.
+
 ## 2026-11-25: Fast plan started; crops mined; Wangjialing embeddings and first SVM results
 - Job 30639 (1920 fold 1 training) cancelled by us while queued; it never ran.
 - Mining (conf >= 0.001, 1280 detectors): job 30642 Wangjialing, A foreign_object 747/769; job 30641 Guobei, A foreign_object 349/499 (both as recorded); 3,441 Guobei detections under 4 px dropped, 0 Wangjialing.
