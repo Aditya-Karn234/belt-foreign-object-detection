@@ -1,3 +1,7 @@
+## 2026-11-25: Report figures started
+- code/make_figures.py: system architecture and out-of-fold detector recall per fold (rules A and B, conf 0.001, from results/detector_eval). Both drawn and checked by eye. The palette validator needs node, which is not installed; the documented pre-checked colours are used (at most three hues, plus marker shape).
+- Report title approved by the owner.
+
 ## 2026-11-25: Wangjialing ConvNeXt-Tiny SVMs done (job 30651)
 - Out-of-fold at the 95% operating point: hierarchical fa 0.96%, single 0.88%; end-to-end A 706/769 and 706/769. All three Wangjialing backbones are now scored; Guobei embeddings are still running.
 
