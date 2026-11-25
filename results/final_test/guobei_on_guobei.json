@@ -1,0 +1,87 @@
+{
+ "source": "guobei",
+ "target": "guobei",
+ "backbone": "vit_small_patch14_dinov2.lvd142m",
+ "setup": "single",
+ "setting": "rbf_100",
+ "threshold": -1.4764981272799462,
+ "train_rows": 15758,
+ "sets": {
+  "deduplicated_test": {
+   "fo_boxes": 106.0,
+   "fo_A": 85.0,
+   "fo_B": 101.0,
+   "fo_distinct": 106,
+   "fo_A_distinct_any": 85,
+   "fo_B_distinct_any": 101,
+   "found_recall": 1.0,
+   "cg_boxes": 2901.0,
+   "cg_flagged": 486.0,
+   "fa_rate": 0.16752843846949328,
+   "fa_rate_instances": 0.16752843846949328,
+   "unmatched_alarms": 1564.0,
+   "frames": 898,
+   "macro_f1_cg": 0.7573445832307353,
+   "detector": {
+    "fo_A": 85.0,
+    "fo_B": 101.0,
+    "fo_boxes": 106.0,
+    "cg_flagged": 2880.0,
+    "cg_boxes": 2901.0
+   },
+   "bootstrap_95": {
+    "e2e_A": [
+     0.7237865748709122,
+     0.8750297619047619
+    ],
+    "e2e_B": [
+     0.9108866690240452,
+     0.9895833333333334
+    ],
+    "fa_rate": [
+     0.15206089402527467,
+     0.1836508875216055
+    ]
+   },
+   "frames_in_set": 898
+  },
+  "full_test": {
+   "fo_boxes": 106.0,
+   "fo_A": 85.0,
+   "fo_B": 101.0,
+   "fo_distinct": 106,
+   "fo_A_distinct_any": 85,
+   "fo_B_distinct_any": 101,
+   "found_recall": 1.0,
+   "cg_boxes": 2904.0,
+   "cg_flagged": 486.0,
+   "fa_rate": 0.16735537190082644,
+   "fa_rate_instances": 0.16735537190082644,
+   "unmatched_alarms": 1579.0,
+   "frames": 900,
+   "macro_f1_cg": 0.7572075534870453,
+   "detector": {
+    "fo_A": 85.0,
+    "fo_B": 101.0,
+    "fo_boxes": 106.0,
+    "cg_flagged": 2883.0,
+    "cg_boxes": 2904.0
+   },
+   "bootstrap_95": {
+    "e2e_A": [
+     0.7262473256311511,
+     0.8777898550724638
+    ],
+    "e2e_B": [
+     0.90625,
+     0.98989898989899
+    ],
+    "fa_rate": [
+     0.15276266293119484,
+     0.18313368942627242
+    ]
+   },
+   "frames_in_set": 900
+  }
+ }
+}

@@ -1,0 +1,5 @@
+source,target,fo_found,fa_at_80,fa_at_90,fa_at_95,fa_at_100
+guobei,guobei,85,0.0000,0.0000,0.0000,0.1093
+wangjialing,guobei,103,0.0000,0.0000,0.0000,0.2806
+guobei,wangjialing,66,0.0020,0.0079,0.0178,0.1505
+wangjialing,wangjialing,154,0.0000,0.0040,0.0040,0.0277

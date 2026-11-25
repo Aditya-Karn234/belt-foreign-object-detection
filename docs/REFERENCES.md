@@ -36,3 +36,4 @@
 33. T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," ECCV 2014, LNCS, pp. 740-755, doi 10.1007/978-3-319-10602-1_48.
 34. Ultralytics YOLO11, software, 2024, https://github.com/ultralytics/ultralytics (AGPL-3.0).
 "Title only" entries may be cited only for what their title states.
+- [tsne] L. van der Maaten and G. Hinton, "Visualizing data using t-SNE," Journal of Machine Learning Research, vol. 9, no. 86, pp. 2579-2605, 2008. Checked on the JMLR page 2026-11-26 (title, authors, volume, pages, year); paper not read.

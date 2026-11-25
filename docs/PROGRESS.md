@@ -1,3 +1,15 @@
+## 2026-11-26: Final test results (jobs 30694-30697; DINOv2, single SVM; each pair evaluated once)
+- Deduplicated test (FO boxes; detector alone A/B at conf >= 0.01; end-to-end A, B; coal+gangue flagged; unmatched alarms per frame; coal/gangue macro-F1). results/final_test/*.json has full test and bootstrap intervals (frames as units, so too narrow because consecutive frames share objects).
+  - Guobei -> Guobei (898 frames, 106 FO): detector 85/101; A 85 (80.2% [72, 88]), B 101 (95.3%); fa 16.75% [15.2, 18.4]; 1.74 alarms/frame; F1 0.757.
+  - Wangjialing -> Wangjialing (235, 155 FO): detector 154/155; A 143 (92.3% [88, 97]), B 144; fa 0.40%; 0.03; F1 0.876.
+  - Guobei -> Wangjialing (235, 155 FO): detector 66/113; A 66 (42.6% [35, 51]), B 111 (71.6%); fa 39.4%; 3.23; F1 0.416.
+  - Wangjialing -> Guobei (898, 106 FO): detector 103/103; A 98 (92.5% [87, 97]), B 98; fa 0.00% (0 of 2,901); 4.25 unmatched alarms per frame; F1 0.721.
+- Frames without a labelled foreign object that raise at least one alarm (results/final_test/alarm_frames.csv): G->G 594/798, W->W 1/85, G->W 84/85, W->G 786/798.
+- Description only (nothing chosen from it; results/final_test/test_curve.csv): the classifiers rank well on test. Coal and gangue flagged at 95% of detector-found FO: G->G 0.00%, W->G 0.00%, G->W 1.78%, W->W 0.40%. The fixed Guobei threshold (-1.48, pulled down by the fold-0 boxes) sits beyond the last found FO on Guobei test (it flags all 85, at 16.75%), so the test problem at Guobei is the threshold, not the ranking; on Wangjialing the Guobei detector is the larger problem (66 of 155 found).
+- Unmatched alarms of the W->G system are mostly large boxes on the bare belt (median area 366,666 px squared of a 4096 x 2168 frame; seen in the gallery, not measured further).
+- Guobei test is not like Guobei train: about 1.5 coal and 1.5 gangue labels per test frame against 1.65 and 31 in train/val. The same-site test is therefore also a change of belt state or scene. Not known why; not corrected.
+- Figures drawn: fig_test_curves, fig_gallery_* (four), fig_tsne, fig_pca. Ledger: 30694-30697 added.
+
 ## 2026-11-26: Test jobs submitted (30694-30697); embedding maps drawn
 - Selection committed and pushed first (13a3f19), then: 30694 guobei on guobei (n3), 30695 wangjialing on wangjialing (n4), 30696 guobei on wangjialing (n4), 30697 wangjialing on guobei (n3); 16 cores each, CPU.
 - fig_tsne and fig_pca drawn for DINOv2 (442 crops per class at Guobei; 1,096 at Wangjialing, 783 background because only that many exist) and checked by eye: most foreign-object crops lie apart from the rest at both sites, but several Guobei foreign-object groups sit among coal, gangue and background in PCA. Distances in t-SNE are not metric.

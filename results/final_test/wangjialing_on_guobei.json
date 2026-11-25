@@ -1,0 +1,87 @@
+{
+ "source": "wangjialing",
+ "target": "guobei",
+ "backbone": "vit_small_patch14_dinov2.lvd142m",
+ "setup": "single",
+ "setting": "rbf_10",
+ "threshold": 0.02571345851820822,
+ "train_rows": 4297,
+ "sets": {
+  "deduplicated_test": {
+   "fo_boxes": 106.0,
+   "fo_A": 98.0,
+   "fo_B": 98.0,
+   "fo_distinct": 106,
+   "fo_A_distinct_any": 98,
+   "fo_B_distinct_any": 98,
+   "found_recall": 0.9514563106796117,
+   "cg_boxes": 2901.0,
+   "cg_flagged": 0.0,
+   "fa_rate": 0.0,
+   "fa_rate_instances": 0.0,
+   "unmatched_alarms": 3815.0,
+   "frames": 898,
+   "macro_f1_cg": 0.720581292799336,
+   "detector": {
+    "fo_A": 103.0,
+    "fo_B": 103.0,
+    "fo_boxes": 106.0,
+    "cg_flagged": 2729.0,
+    "cg_boxes": 2901.0
+   },
+   "bootstrap_95": {
+    "e2e_A": [
+     0.8712791440434366,
+     0.969395485466914
+    ],
+    "e2e_B": [
+     0.8712791440434366,
+     0.969395485466914
+    ],
+    "fa_rate": [
+     0.0,
+     0.0
+    ]
+   },
+   "frames_in_set": 898
+  },
+  "full_test": {
+   "fo_boxes": 106.0,
+   "fo_A": 98.0,
+   "fo_B": 98.0,
+   "fo_distinct": 106,
+   "fo_A_distinct_any": 98,
+   "fo_B_distinct_any": 98,
+   "found_recall": 0.9514563106796117,
+   "cg_boxes": 2904.0,
+   "cg_flagged": 0.0,
+   "fa_rate": 0.0,
+   "fa_rate_instances": 0.0,
+   "unmatched_alarms": 3820.0,
+   "frames": 900,
+   "macro_f1_cg": 0.7205214602633985,
+   "detector": {
+    "fo_A": 103.0,
+    "fo_B": 103.0,
+    "fo_boxes": 106.0,
+    "cg_flagged": 2732.0,
+    "cg_boxes": 2904.0
+   },
+   "bootstrap_95": {
+    "e2e_A": [
+     0.8686729936729937,
+     0.970304309842749
+    ],
+    "e2e_B": [
+     0.8686729936729937,
+     0.970304309842749
+    ],
+    "fa_rate": [
+     0.0,
+     0.0
+    ]
+   },
+   "frames_in_set": 900
+  }
+ }
+}

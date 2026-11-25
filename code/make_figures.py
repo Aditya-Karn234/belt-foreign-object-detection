@@ -207,7 +207,7 @@ def gallery():
         for p in (BASE / "data_yolo" / tgt / "sets/test/images").iterdir():
             img[str(int(p.stem.rsplit("_", 1)[1]))] = p
         n = len(picks); nc = 4; nr = -(-n // nc)
-        fig, axes = plt.subplots(nr, nc, figsize=(7.4, 1.95 * nr)); axes = axes.ravel()
+        fig, axes = plt.subplots(nr, nc, figsize=(7.4, 1.72 * nr)); axes = axes.ravel()
         for ax in axes[n:]:
             ax.axis("off")
         for ax, (t, f, foc) in zip(axes, picks):
@@ -233,6 +233,46 @@ def gallery():
             ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t + "\nframe %s" % f, fontsize=5.8, pad=2)
         fig.text(0.01, -0.01, "Red: foreign-object alarm; yellow: coal; green: gangue; dashed cyan: missed foreign object. " + CREDIT, fontsize=5.8, color=MUTED, va="top"); fig.tight_layout(pad=0.4)
         save(fig, "fig_gallery_" + pair)
+
+
+def test_curves():
+    """Test: share of foreign objects the detector found that are flagged vs share of coal and gangue flagged, as the threshold moves
+    (deduplicated test, all four source-target pairs); the dot is the source site's fixed threshold. Description only."""
+    import numpy as np
+    prim = {(r["site"], r["frame"]) for r in csv.DictReader(open(BASE / "results/split_manifest.csv")) if r["split"] == "test" and r["primary_eval"] == "1"}
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True); tab = []
+    for ax, tgt in zip(axes, ("guobei", "wangjialing")):
+        for src, col, ls in (("guobei", BLUE, "-"), ("wangjialing", ORANGE, "--")):
+            pair = src + "_on_" + tgt
+            R = [r for r in csv.DictReader(open(BASE / "runs/svm/test" / (pair + "_detections.csv"))) if (tgt, r["frame"]) in prim]
+            J = json.loads((BASE / "runs/svm/test" / (pair + ".json")).read_text()); c = J["sets"]["deduplicated_test"]
+            s = np.array([float(r["fo_score"]) for r in R]); ac = np.array([r["a_class"] for r in R])
+            fo = np.sort(s[ac == "foreign_object"])[::-1]; cg = np.sort(s[np.isin(ac, ["coal", "gangue"])])[::-1]; ncg = c["cg_boxes"]
+            rec = np.arange(1, len(fo) + 1) / len(fo); fa = np.searchsorted(-cg, -fo, side="right") / ncg
+            ax.plot(rec, np.maximum(fa * 100, 0.02), color=col, ls=ls, lw=1.6, label="trained on " + src.capitalize())
+            tab.append([src, tgt, len(fo)] + ["%.4f" % (np.searchsorted(-cg, -fo[int(np.ceil(q * len(fo))) - 1], side="right") / ncg) for q in (0.8, 0.9, 0.95, 1.0)])
+            t = J["threshold"]; r_, f_ = (fo >= t).mean(), (cg >= t).sum() / ncg
+            assert int((cg >= t).sum()) == c["cg_flagged"], (pair, (cg >= t).sum(), c["cg_flagged"])
+            ax.plot(r_, max(f_ * 100, 0.02), "o", ms=6.5, color=col, mec="white", mew=1, zorder=4)
+        ax.set_yscale("log"); ax.set_ylim(0.02, 100); ax.set_xlim(0.3, 1.03); ax.set_yticks([0.1, 1, 10, 100]); ax.set_yticklabels(["0.1", "1", "10", "100"])
+        ax.set_title("Tested on " + tgt.capitalize(), fontsize=9); ax.set_xlabel("Detector-found foreign objects flagged"); ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=0); ax.minorticks_off()
+    axes[0].set_ylabel("Coal and gangue flagged (%)"); axes[0].legend(frameon=False, loc="upper left", fontsize=7.5)
+    save(fig, "fig_test_curves")
+    with open(BASE / "results/final_test/test_curve.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["source", "target", "fo_found", "fa_at_80", "fa_at_90", "fa_at_95", "fa_at_100"]); w.writerows(tab)
+
+
+def alarm_frames():
+    """Share of test frames without a labelled foreign object that contain at least one flagged detection (secondary measure)."""
+    prim = {(r["site"], r["frame"]) for r in csv.DictReader(open(BASE / "results/split_manifest.csv")) if r["split"] == "test" and r["primary_eval"] == "1"}
+    with open(BASE / "results/final_test/alarm_frames.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["source", "target", "frames_without_fo", "with_alarm", "frames_with_fo", "with_alarm_fo"])
+        for src, tgt in (("guobei", "guobei"), ("wangjialing", "wangjialing"), ("guobei", "wangjialing"), ("wangjialing", "guobei")):
+            pair = src + "_on_" + tgt
+            fo = {g["frame"] for g in csv.DictReader(open(BASE / "runs/crop_mining/test" / (pair + "_gts.csv"))) if g["class"] == "foreign_object"}
+            al = {r["frame"] for r in csv.DictReader(open(BASE / "runs/svm/test" / (pair + "_detections.csv"))) if r["flag"] == "1" and r["label"] != "unknown"}
+            fr = {f for s, f in prim if s == tgt}
+            row = [src, tgt, len(fr - fo), len((fr - fo) & al), len(fr & fo), len(fr & fo & al)]; w.writerow(row); print(row)
 
 
 if __name__ == "__main__":
