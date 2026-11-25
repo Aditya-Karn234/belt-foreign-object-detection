@@ -73,3 +73,4 @@ job_id,job_name,queue,purpose,node,ncpus_req,mem_req_gb,ngpus_req,queued,started
 30647,emb-gu-rn50,workq,"CPU embeddings Guobei ResNet-50 (cancelled by us, very slow on node n7)",rachel-n7,40,80.0,0,2026-11-25 23:13:15,2026-11-25 23:13:15,2026-11-26 00:07:13,00:53:55,3235,01:04:24,155,16.77,271,0.0,35.944,2026-11-26 00:08:10,tracejob
 30652,emb-gu-dino,workq,CPU embeddings Guobei DINOv2,rachel-n4,16,48.0,0,2026-11-25 23:29:29,2026-11-25 23:29:29,2026-11-26 00:28:18,00:58:48,3528,14:00:47,1492,7.53,0,0.0,15.68,2026-11-26 00:28:47,tracejob
 30657,svm-gu-dino,workq,SVM Guobei DINOv2,rachel-n4,16,80.0,0,2026-11-26 00:28:46,2026-11-26 00:28:46,2026-11-26 00:46:01,00:17:14,1034,03:33:35,1520,14.68,0,0.0,4.596,2026-11-26 00:46:39,tracejob
+30654,svm-gu-cnxt,workq,svm_guobei_convnext,rachel-n3,16,80.0,0,2026-11-26 00:07:04,2026-11-26 00:07:04,2026-11-26 01:44:24,01:37:19,5839,23:15:37,1595,27.16,0,0.0,25.951,2026-11-26 01:44:59,tracejob

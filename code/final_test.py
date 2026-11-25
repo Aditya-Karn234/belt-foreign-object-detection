@@ -108,6 +108,7 @@ def score(a):
         cls = np.where(fit("B", kb, float(cb)) >= 0, "coal", "gangue")
     else:
         sc, cls = C.multi_scores(fit("M", k0, c0))
+    test = {(r["site"], int(r["frame"])) for r in csv.DictReader(open(BASE / "results/split_manifest.csv")) if r["split"] == "test"}
     prim = {(r["site"], int(r["frame"])) for r in csv.DictReader(open(BASE / "results/split_manifest.csv")) if r["split"] == "test" and r["primary_eval"] == "1"}
     res = dict(source=a.source, target=a.target, backbone=a.backbone, setup=a.setup, setting=setting, threshold=t, train_rows=len(idx), sets={})
     for nm, keep in (("deduplicated_test", lambda f: (a.target, f) in prim), ("full_test", lambda f: True)):
@@ -115,12 +116,14 @@ def score(a):
         gi = [g for g in gT if keep(int(g["frame"]))]
         Es = C.Eval([RT[i] for i in ri], gi); s = sc[ri]
         c = Es.counts(s, t, [0]); c["macro_f1_cg"] = C.f1(Es, s >= t, cls[ri], [0])
+        d = Es.counts(s, -np.inf, [0])                                   # detector alone: every detection kept
+        c["detector"] = {k: d[k] for k in ("fo_A", "fo_B", "fo_boxes", "cg_flagged", "cg_boxes")}
         rng = np.random.default_rng(C.SEED); gr = np.array(sorted({int(g["frame"]) for g in gi})); b = {"e2e_A": [], "e2e_B": [], "fa_rate": []}
         for _ in range(1000):
             q = Es.counts(s, t, [0], Counter(rng.choice(gr, len(gr)).tolist()))
             b["e2e_A"].append(q["fo_A"] / max(1, q["fo_boxes"])); b["e2e_B"].append(q["fo_B"] / max(1, q["fo_boxes"])); b["fa_rate"].append(q["fa_rate"])
         c["bootstrap_95"] = {k: np.percentile(v, [2.5, 97.5]).tolist() for k, v in b.items()}
-        c["frames_in_set"] = len({int(g["frame"]) for g in gi})
+        c["frames_in_set"] = len({f for q, f in test if q == a.target and keep(f)})
         res["sets"][nm] = c
         print(nm, json.dumps({k: v for k, v in c.items() if k != "bootstrap_95"}))
     p_out.write_text(json.dumps(res, indent=1))
