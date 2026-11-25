@@ -1,3 +1,6 @@
+## 2026-11-26: Guobei ResNet-50 embedded (job 30655); its SVMs submitted (30675.rachel)
+- 304,991 crops x 2,048, 7,288 s on n3 (16 cores), exit 0, merged and checked (finite; row list equals the mined detections). SVMs submitted with 32 cores on n3 (the earlier runs used 16; only the speed differs).
+
 ## 2026-11-26: Guobei cross-fitted breakdown; report figures code
 - Why the cross-fitted end-to-end A is 230/499 (DINOv2 hierarchical rbf_10, held fixed): with the threshold from the other four folds, fold 0 catches 77 of the 175 boxes the detector found (pooled threshold: 151), while folds 1-4 catch every box the detector found (24, 40, 20, 69). ConvNeXt linear_10 gives the same counts. The end-to-end misses outside fold 0 are detector misses (folds 1 and 3: 24/65 and 20/75 found).
 - code/make_figures.py: `curves` drawn (results/oof_recall_fa_curve.csv; asserted equal to the report's false-alarm rate at the operating point; ResNet-50 Guobei still missing). `maps` and `gallery` written, not yet run.
