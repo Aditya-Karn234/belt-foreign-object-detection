@@ -1,3 +1,6 @@
+## 2026-11-25: imgsz 1920 Guobei fold 0 evaluation resubmitted (job 30635)
+- Project owner: "submit", after being asked to say so if the administrator had agreed. The administrator's answer itself has not been seen by Claude. Only the fold 0 evaluation (imgsz 1920) was submitted, as a single job with no dependencies (4 cores, 32 GB, GPU free-memory threshold 20,000 MB, GPU wait up to 8 h). It replaces 30542. PBS state R at 22:20, possibly waiting for an idle GPU.
+
 ## 2026-11-25: SVM settings approved by the owner; DINOv2 licence settled
 - Approval recorded in DECISIONS.md; the code/classify.py guard now passes. No classifier has been trained: crops wait for the 1920 result, which waits for the administrator's answer on jobs 30542-30550. No jobs of ours are queued.
 - DINOv2 licence checked at the official repository: Apache 2.0. make_manifest.py rerun after the DECISIONS change: split_manifest.csv unchanged (sha256 de1b093c8638...).
