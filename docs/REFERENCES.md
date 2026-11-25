@@ -13,6 +13,26 @@
 12. K. Oksuz et al., IEEE TPAMI, vol. 43, no. 10, pp. 3388-3415, 2021, doi 10.1109/TPAMI.2020.2981890.
 13. M. Buda et al., Neural Networks, vol. 106, pp. 249-259, 2018, doi 10.1016/j.neunet.2018.07.011.
 14. S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, art. 100804, 2023, doi 10.1016/j.patter.2023.100804.
-15. M. Everingham et al., PASCAL VOC, IJCV vol. 88, no. 2, pp. 303-338, doi 10.1007/s11263-009-0275-4. (Crossref issue year 2009; print volume 2010: check before use)
+15. M. Everingham et al., PASCAL VOC, IJCV vol. 88, no. 2, pp. 303-338, doi 10.1007/s11263-009-0275-4. (Crossref: online 2009-09, print June 2010; cite 2010)
 16. O. Russakovsky et al., ImageNet, IJCV vol. 115, no. 3, pp. 211-252, 2015, doi 10.1007/s11263-015-0816-y.
 17. B. Efron, Annals of Statistics, vol. 7, no. 1, pp. 1-26, 1979, doi 10.1214/aos/1176344552.
+
+## Added 2026-11-26 (searched on Crossref, arXiv and the web; metadata read from Crossref or arXiv, abstracts read where shown by the source)
+18. F. Peng, K. Hao, X. Lu, "Camera-Adaptive Foreign Object Detection for Coal Conveyor Belts," Applied Sciences, vol. 15, no. 9, art. 4769, 2025, doi 10.3390/app15094769. Abstract read. (A web summary dated it 2026; Crossref says 2025-04-25.)
+19. K. Huang et al., "Detection of Large Foreign Objects on Coal Mine Belt Conveyor Based on Improved" (title ends there in Crossref; check the full title at the publisher), Processes, vol. 11, no. 8, art. 2469, 2023, doi 10.3390/pr11082469. Abstract read (YOLOv5-based).
+20. B. Luo et al., "A Faster and Lighter Detection Method for Foreign Objects in Coal Mine Belt Conveyors," Sensors, vol. 23, no. 14, art. 6276, 2023, doi 10.3390/s23146276. Abstract read.
+21. T. Hu, D. Zhuang, J. Qiu, "An EfficientNetv2-based method for coal conveyor belt foreign object detection," Frontiers in Energy Research, vol. 12, art. 1444877, 2025, doi 10.3389/fenrg.2024.1444877. Abstract read.
+22. J. Ling, Z. Fu, X. Yuan, "Lightweight coal mine conveyor belt foreign object detection based on improved Yolov8n," Scientific Reports, vol. 15, art. 10361, 2025, doi 10.1038/s41598-025-87848-1. Abstract not available; title only.
+23. G. Xue et al., Internet of Things, vol. 22, art. 100762, 2023, doi 10.1016/j.iot.2023.100762. Title only.
+24. W. Wang, Z. Lv, H. Lu, "Research on methods to differentiate coal and gangue using image processing and a support vector machine," Int. J. Coal Preparation and Utilization, vol. 41, no. 8, pp. 603-616, doi 10.1080/19392699.2018.1496912 (online 2018). Title only.
+25. G. Cheng et al., "A Coal Gangue Identification Method Based on HOG Combined with LBP Features and Improved Support Vector Machine," Symmetry, vol. 15, no. 1, art. 202, 2023, doi 10.3390/sym15010202. Abstract read.
+26. W. Jin, Y. Tang, L. Zhu, "Semantic-Deviation-Anchored Multi-Branch Fusion for Unsupervised Anomaly Detection and Localization in Unstructured Conveyor-Belt Coal Scenes," arXiv:2602.07694, 2026 (CoalAD). Abstract read. Preprint.
+27. A. Jaiswal et al., "Class-agnostic Object Detection," WACV 2021, pp. 918-927 (Crossref; the open-access page was reported as 919-928), doi 10.1109/WACV48630.2021.00096. Abstract read: boxes for all objects, consumed by another system for classification.
+28. B. Barz, J. Denzler, "Do We Train on Test Data? Purging CIFAR of Near-Duplicates," J. Imaging, vol. 6, no. 6, art. 41, 2020, doi 10.3390/jimaging6060041. Abstract read.
+29. S. Beery, G. Van Horn, P. Perona, "Recognition in Terra Incognita," ECCV 2018, LNCS, pp. 472-489, doi 10.1007/978-3-030-01270-0_28. Title only.
+30. A. Torralba, A. A. Efros, "Unbiased look at dataset bias," CVPR 2011, pp. 1521-1528, doi 10.1109/CVPR.2011.5995347. Title only.
+31. K. Zhou et al., "Domain Generalization: A Survey," IEEE TPAMI, 2022 (early access; volume and pages missing in Crossref), doi 10.1109/TPAMI.2022.3195549. Title only.
+32. A. S. Razavian et al., "CNN Features Off-the-Shelf: An Astounding Baseline for Recognition," CVPR Workshops 2014, pp. 512-519, doi 10.1109/CVPRW.2014.131. Title only.
+33. T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," ECCV 2014, LNCS, pp. 740-755, doi 10.1007/978-3-319-10602-1_48.
+34. Ultralytics YOLO11, software, 2024, https://github.com/ultralytics/ultralytics (AGPL-3.0).
+"Title only" entries may be cited only for what their title states.
