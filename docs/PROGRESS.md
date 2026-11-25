@@ -1,3 +1,10 @@
+## 2026-11-25: imgsz 1920 Guobei fold 0 evaluated (job 30637): no foreign_object gain on this fold
+- Job 30637: exit 0, walltime 9 min 40 s, 265 s of it waiting (GPU 1 was at 4% when taken, 3 other processes on it). Predict 265.8 s for 2,387 frames, contended, not a latency figure; no frame hit max_det.
+- Conf 0.001, 1280 -> 1920: rule A IoU 0.5 foreign_object 175/210 -> 175/210 (distinct 25/30 -> 25/30); IoU 0.3 182/210 -> 182/210 (26/30 -> 26/30); rule B raw 210/210 -> 210/210 (30/30). At conf 0.01: A 175 -> 168 (distinct 25 -> 24), B 210 -> 210.
+- Coal distinct 890 -> 884 of 896; gangue distinct 13,733 -> 13,716 of 13,893 (A, conf 0.001). Detections per frame at conf 0.001: background 6.36 -> 6.10, ambiguous 12.81 -> 17.45. Fragment crops (rule B(b), detector-only) 317 -> 198.
+- The 5 label boxes missed under A are the same at both sizes: the diagonal rod, frames 206-210 and their copies (best IoU medians 0.43/0.16/0.17/0.20/0.25 at 1280, 0.41/0.13/0.16/0.16/0.23 at 1920).
+- One fold of five; the selection rule is not applied and folds 1-4 at 1920 are not trained. Evaluation JSON in results/detector_eval/.
+
 ## 2026-11-25: Evaluation job 30635 replaced by 30637 under the relaxed GPU rule
 - 30635 waited about 20 min without finding a GPU under 10% use, never used a GPU, and was cancelled by us (qdel). Rule change recorded in DECISIONS.md (evaluations only). code/eval_detector.sh takes EVAL_MAX_UTIL (default 10). 30637 is the same evaluation with EVAL_MAX_UTIL=50.
 - Ledger: 30635 added; its GPU-hours column is the PBS allocation, not GPU use. make_manifest.py rerun: split_manifest.csv unchanged.
