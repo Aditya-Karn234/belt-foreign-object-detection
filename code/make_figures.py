@@ -275,6 +275,27 @@ def alarm_frames():
             row = [src, tgt, len(fr - fo), len((fr - fo) & al), len(fr & fo), len(fr & fo & al)]; w.writerow(row); print(row)
 
 
+def pipeline():
+    """One test frame through both stages (Wangjialing-trained, the first random gallery frame of that pair: fixed by the gallery rule)."""
+    from PIL import Image
+    pair = "wangjialing_on_wangjialing"; rows, gts, picks = _pick(pair); f = picks[0][1]
+    p = [q for q in (BASE / "data_yolo/wangjialing/sets/test/images").iterdir() if str(int(q.stem.rsplit("_", 1)[1])) == f][0]
+    im = Image.open(p).convert("RGB"); W, H = im.size
+    D = sorted([r for r in rows if r["frame"] == f and (float(r["conf"]) >= 0.05 or r["fl"])], key=lambda r: -float(r["conf"]))[:6]
+    n = max(1, len(D)); fig = plt.figure(figsize=(7.4, 1.9)); gs = fig.add_gridspec(n, 4, hspace=0.75, wspace=0.08, width_ratios=[1, 1, 0.75, 1])
+    for k, (col, t) in enumerate(((0, "Input frame"), (1, "Stage 1: objects, no class"), (3, "Stage 2: output"))):
+        ax = fig.add_subplot(gs[:, col]); ax.imshow(im); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t, fontsize=7.5)
+        for r in D if k else []:
+            c = "white" if k == 1 else COLS["foreign_object" if r["fl"] else r["cls"]]
+            b = r["box"]; ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, ec=c, lw=1.3))
+    for k, r in enumerate(D):
+        ax = fig.add_subplot(gs[k, 2]); b = r["box"]; mx, my = 0.1 * (b[2] - b[0]), 0.1 * (b[3] - b[1])
+        ax.imshow(im.crop((int(max(0, b[0] - mx)), int(max(0, b[1] - my)), int(min(W, b[2] + mx)), int(min(H, b[3] + my))))); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title("%s, FO score %.2f" % ("FO alarm" if r["fl"] else r["cls"], r["s"]), fontsize=6, color=INK, pad=2)
+    fig.text(0.12, -0.02, "Third column: the crops sent to the classifier. " + CREDIT, fontsize=5.8, color=MUTED)
+    save(fig, "fig_pipeline")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[n]()

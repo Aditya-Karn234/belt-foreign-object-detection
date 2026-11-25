@@ -1,3 +1,8 @@
+## 2026-11-26: README; first full report draft
+- README.md written (project owner asked for it): method, test results, layout, steps, licences. No dataset images and no author names other than the commit author.
+- Report figures: fig_pipeline added (first random frame of the Wangjialing-Wangjialing gallery, frame 1144; the recorded rule did not name a frame). The nearest-neighbour grids approved on 2026-11-24 are not made (time; future work).
+- First full Word draft built outside the repository from the saved result files (Chapters 1-5, appendix, references).
+
 ## 2026-11-26: Final test results (jobs 30694-30697; DINOv2, single SVM; each pair evaluated once)
 - Deduplicated test (FO boxes; detector alone A/B at conf >= 0.01; end-to-end A, B; coal+gangue flagged; unmatched alarms per frame; coal/gangue macro-F1). results/final_test/*.json has full test and bootstrap intervals (frames as units, so too narrow because consecutive frames share objects).
   - Guobei -> Guobei (898 frames, 106 FO): detector 85/101; A 85 (80.2% [72, 88]), B 101 (95.3%); fa 16.75% [15.2, 18.4]; 1.74 alarms/frame; F1 0.757.
