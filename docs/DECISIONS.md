@@ -282,3 +282,9 @@ Each entry records the date, the decision, and the reason.
 - Reason: as given in the proposal (background must be rejectable by both set-ups; one-vs-rest would tie with SVM-A by construction; repeated Guobei frames must not dominate).
 - Still to be fixed before stage 2: fine-tuning hyperparameters.
 - DINOv2 licence settled (checked 2026-11-25): the official repository README (github.com/facebookresearch/dinov2, "License" section) states "DINOv2 code and model weights are released under the Apache License 2.0", and its LICENSE file is Apache 2.0; the timm and facebook model cards on HuggingFace say the same. The CC BY-NC 4.0 entry in the downloaded config.json disagrees with the official source. Non-commercial terms in that repository are for XRay-DINO and Cell-DINO, not used here.
+
+## 2026-11-25: GPU selection rule relaxed for detector evaluations only
+- Decision (project owner: "change rule and start running our job", in reply to the options set out by Claude): detector evaluation jobs may start on a GPU that is in use by others, if its utilisation is below 50% in all 5 samples and at least 20 GB is free. This relaxes "Jobs must not share a busy GPU" (2026-10-17) for evaluations only. Training, embedding and latency jobs keep the 10% rule; latency still needs an exclusive GPU.
+- Reason: GPU 1 was at 34% with about 41.7 GB free (22:19, one snapshot) while the evaluation waited; evaluations are short. Cost: the other user's job on that GPU may run slower during it.
+- Effect on results: the predict times of such evaluations are contended and are not used as latency figures. Detections are not expected to change, since weights, input size and thresholds are the same.
+- Implementation: code/eval_detector.sh takes EVAL_MAX_UTIL (default 10); submitted with EVAL_MAX_UTIL=50.

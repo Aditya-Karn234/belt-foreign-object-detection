@@ -1,3 +1,7 @@
+## 2026-11-25: Evaluation job 30635 replaced by 30637 under the relaxed GPU rule
+- 30635 waited about 20 min without finding a GPU under 10% use, never used a GPU, and was cancelled by us (qdel). Rule change recorded in DECISIONS.md (evaluations only). code/eval_detector.sh takes EVAL_MAX_UTIL (default 10). 30637 is the same evaluation with EVAL_MAX_UTIL=50.
+- Ledger: 30635 added; its GPU-hours column is the PBS allocation, not GPU use. make_manifest.py rerun: split_manifest.csv unchanged.
+
 ## 2026-11-25: imgsz 1920 Guobei fold 0 evaluation resubmitted (job 30635)
 - Project owner: "submit", after being asked to say so if the administrator had agreed. The administrator's answer itself has not been seen by Claude. Only the fold 0 evaluation (imgsz 1920) was submitted, as a single job with no dependencies (4 cores, 32 GB, GPU free-memory threshold 20,000 MB, GPU wait up to 8 h). It replaces 30542. PBS state R at 22:20, possibly waiting for an idle GPU.
 
