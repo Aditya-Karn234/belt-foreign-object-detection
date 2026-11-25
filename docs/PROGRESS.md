@@ -1,3 +1,7 @@
+## 2026-11-25: SVM settings approved by the owner; DINOv2 licence settled
+- Approval recorded in DECISIONS.md; the code/classify.py guard now passes. No classifier has been trained: crops wait for the 1920 result, which waits for the administrator's answer on jobs 30542-30550. No jobs of ours are queued.
+- DINOv2 licence checked at the official repository: Apache 2.0. make_manifest.py rerun after the DECISIONS change: split_manifest.csv unchanged (sha256 de1b093c8638...).
+
 ## 2026-11-25: Backbones downloaded; crop, embedding and SVM code written (login node; no jobs submitted)
 - code/fetch_backbones.py: three timm backbones in weights/backbones/ (not tracked), SHA-256 in results/backbone_lock.csv; --verify OK for 6 files. All three load offline in timm 1.0.31 with 384 / 2048 / 768 outputs, ImageNet mean/std, bicubic. No HuggingFace token was used.
 - code/mine_crops.py (+ .sh): indexes detections as crops. Checked on the 1280 detections (scratch output only): Wangjialing all folds A foreign_object 747/769, Guobei fold 4 74/109, as recorded; its rule-B catches and fragments are asserted equal to eval_detector.rule_b on every frame. 91 detections under 4 px dropped in Guobei fold 4, 0 in Wangjialing.

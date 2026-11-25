@@ -275,3 +275,10 @@ Each entry records the date, the decision, and the reason.
   8. Reporting: pooled result at the chosen setting; a cross-fitted estimate (setting and threshold for each fold come from the other four), because choosing among 21 backbone-setting pairs on 112 distinct Guobei objects is optimistic; copy-group bootstrap 95% intervals (1,000 resamples, seed 0).
 - Known limits to state in the paper: background crops of fold j come from a detector trained with the other folds, including the fold later held out for the classifier (standard out-of-fold stacking; affects only which background crops exist). Some background crops are unlabelled rocks (seen in a sample of crops).
 - Not yet proposed: fine-tuning hyperparameters (stage 2).
+
+## 2026-11-25: SVM settings approved
+- SVM pipeline and grid: APPROVED (project owner: "approve SVM settings"), items 1-8 of the 2026-11-25 entry "Backbone files downloaded; classifier settings", unchanged, before any embedding or classifier exists.
+- This replaces, for the single multiclass SVM, "over the three classes" (2026-11-24, "Classification approach"): it has a fourth class, background, and is one-vs-one. It also replaces the JPEG-95 crop files for the classifier inputs (crops go straight from the decoded frame).
+- Reason: as given in the proposal (background must be rejectable by both set-ups; one-vs-rest would tie with SVM-A by construction; repeated Guobei frames must not dominate).
+- Still to be fixed before stage 2: fine-tuning hyperparameters.
+- DINOv2 licence settled (checked 2026-11-25): the official repository README (github.com/facebookresearch/dinov2, "License" section) states "DINOv2 code and model weights are released under the Apache License 2.0", and its LICENSE file is Apache 2.0; the timm and facebook model cards on HuggingFace say the same. The CC BY-NC 4.0 entry in the downloaded config.json disagrees with the official source. Non-commercial terms in that repository are for XRay-DINO and Cell-DINO, not used here.
