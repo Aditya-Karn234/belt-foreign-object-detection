@@ -1,3 +1,6 @@
+## 2026-11-25: imgsz 1920 Guobei fold 1 training submitted (job 30639)
+- Project owner: "1, submit fold 1" (continue the recorded experiment after the fold 0 result). The administrator's answer about the deleted jobs has not been seen by Claude. One job, no dependencies, same settings as 30541 / the deleted 30543 (batch 8, 16 cores, 32 GB free-memory threshold, 10% utilisation rule, GPU wait up to 24 h). PBS state Q: 16 cores requested, 10 free.
+
 ## 2026-11-25: imgsz 1920 Guobei fold 0 evaluated (job 30637): no foreign_object gain on this fold
 - Job 30637: exit 0, walltime 9 min 40 s, 265 s of it waiting (GPU 1 was at 4% when taken, 3 other processes on it). Predict 265.8 s for 2,387 frames, contended, not a latency figure; no frame hit max_det.
 - Conf 0.001, 1280 -> 1920: rule A IoU 0.5 foreign_object 175/210 -> 175/210 (distinct 25/30 -> 25/30); IoU 0.3 182/210 -> 182/210 (26/30 -> 26/30); rule B raw 210/210 -> 210/210 (30/30). At conf 0.01: A 175 -> 168 (distinct 25 -> 24), B 210 -> 210.
