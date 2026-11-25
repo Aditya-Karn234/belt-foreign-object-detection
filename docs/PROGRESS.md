@@ -1,3 +1,7 @@
+## 2026-11-26: Guobei ConvNeXt-Tiny embedded; ResNet-50 moved off node n7
+- Job 30648 (n3, 32 cores): 304,991 crops at conf >= 0.01, 2,997 s, merged and checked (finite; row list equals the mined detections).
+- 30647 (ResNet-50, n7) cancelled by us: about 1.5 cores of work in 40 allocated, first frame only after 52 min. Resubmitted as 30655.rachel on n3 (16 cores). Guobei ConvNeXt SVMs submitted as 30654.rachel.
+
 ## 2026-11-25: Report figures started
 - code/make_figures.py: system architecture and out-of-fold detector recall per fold (rules A and B, conf 0.001, from results/detector_eval). Both drawn and checked by eye. The palette validator needs node, which is not installed; the documented pre-checked colours are used (at most three hues, plus marker shape).
 - Report title approved by the owner.
