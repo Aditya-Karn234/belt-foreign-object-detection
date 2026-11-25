@@ -19,7 +19,7 @@
 
 ## Added 2026-11-26 (searched on Crossref, arXiv and the web; metadata read from Crossref or arXiv, abstracts read where shown by the source)
 18. F. Peng, K. Hao, X. Lu, "Camera-Adaptive Foreign Object Detection for Coal Conveyor Belts," Applied Sciences, vol. 15, no. 9, art. 4769, 2025, doi 10.3390/app15094769. Abstract read. (A web summary dated it 2026; Crossref says 2025-04-25.)
-19. K. Huang et al., "Detection of Large Foreign Objects on Coal Mine Belt Conveyor Based on Improved" (title ends there in Crossref; check the full title at the publisher), Processes, vol. 11, no. 8, art. 2469, 2023, doi 10.3390/pr11082469. Abstract read (YOLOv5-based).
+19. K. Huang et al., "Detection of Large Foreign Objects on Coal Mine Belt Conveyor Based on Improved" (the title ends at "Improved" in both Crossref and Semantic Scholar; the publisher page was not opened), Processes, vol. 11, no. 8, art. 2469, 2023, doi 10.3390/pr11082469. Abstract read (YOLOv5-based).
 20. B. Luo et al., "A Faster and Lighter Detection Method for Foreign Objects in Coal Mine Belt Conveyors," Sensors, vol. 23, no. 14, art. 6276, 2023, doi 10.3390/s23146276. Abstract read.
 21. T. Hu, D. Zhuang, J. Qiu, "An EfficientNetv2-based method for coal conveyor belt foreign object detection," Frontiers in Energy Research, vol. 12, art. 1444877, 2025, doi 10.3389/fenrg.2024.1444877. Abstract read.
 22. J. Ling, Z. Fu, X. Yuan, "Lightweight coal mine conveyor belt foreign object detection based on improved Yolov8n," Scientific Reports, vol. 15, art. 10361, 2025, doi 10.1038/s41598-025-87848-1. Abstract not available; title only.
