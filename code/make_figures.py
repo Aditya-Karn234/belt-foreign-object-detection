@@ -155,7 +155,7 @@ def maps():
             else:
                 for q_, m in (("guobei", "o"), ("wangjialing", "^")):
                     q = o[st[o] == q_]; ax.scatter(Y[q, 0], Y[q, 1], s=5, marker=m, lw=0, alpha=0.75, c=[COLS[c] for c in lab[q]])
-                ax.text(0.02, 0.98, "circle: Guobei, triangle: Wangjialing", transform=ax.transAxes, fontsize=5.8, va="top", color=MUTED)
+                ax.set_xlabel("circle: Guobei; triangle: Wangjialing", fontsize=6.5, color=MUTED, labelpad=2)
             ax.set_title(t, fontsize=9); ax.set_xticks([]); ax.set_yticks([])
         fig.legend(*han, loc="lower center", ncol=4, frameon=False, fontsize=8, markerscale=2.2, bbox_to_anchor=(0.5, -0.07)); fig.tight_layout(w_pad=0.4)
         save(fig, "fig_" + kind)

@@ -1,3 +1,7 @@
+## 2026-11-26: Test jobs submitted (30694-30697); embedding maps drawn
+- Selection committed and pushed first (13a3f19), then: 30694 guobei on guobei (n3), 30695 wangjialing on wangjialing (n4), 30696 guobei on wangjialing (n4), 30697 wangjialing on guobei (n3); 16 cores each, CPU.
+- fig_tsne and fig_pca drawn for DINOv2 (442 crops per class at Guobei; 1,096 at Wangjialing, 783 background because only that many exist) and checked by eye: most foreign-object crops lie apart from the rest at both sites, but several Guobei foreign-object groups sit among coal, gangue and background in PCA. Distances in t-SNE are not metric.
+
 ## 2026-11-26: Guobei ResNet-50 SVMs (job 30675); final selection recorded; test jobs submitted
 - Job 30675 (n3, 32 cores, 1:50:38, exit 0): out-of-fold hierarchical (rbf C=100) fa 63.41%, single (rbf C=10) 44.54%; end-to-end A 304/499 both, B 372/499 and 368/499; unmatched alarms 19,956 and 16,136. At lower recall targets the same scores are far better (0.12% at 70%, 4.9% at 80%), so ResNet-50 breaks down on the same hard boxes as the other backbones rather than everywhere.
 - Final selection (docs/DECISIONS.md): DINOv2, single SVM, per-site out-of-fold settings. results/oof_recall_fa_curve.csv now has all three backbones.
