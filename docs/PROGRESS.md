@@ -1,3 +1,8 @@
+## 2026-11-26: Guobei DINOv2 SVMs (job 30657): high false-alarm rate at the 95% operating point
+- Out-of-fold, conf >= 0.01: hierarchical (rbf C=10) fa 17.49%, single (rbf C=100) 14.75%, end-to-end A 304/499 and 305/499, B 369/499 and 370/499; unmatched alarms 5,789 and 4,627 over 8,357 frames. loky printed one "worker stopped" warning; all 105 fits finished and every score is finite (asserted in code).
+- Description on saved scores (hierarchical rbf_10, no rule changed): the false-alarm rate by recall of detector-found foreign_object (distinct-weighted) is 0.01% at 50%, 0.03% at 70%, 0.20% at 80%, 9.3% at 85%, 12.2% at 90%, 17.5% at 95%. Of 70 distinct detector-found foreign_object boxes, 14 (20%) score below -1.0, all in fold 0.
+- Claude looked at those 14 crops: they show about four repeated items that are rock-like or crumpled-sheet-like lumps, unlike the rods in the other folds. So the 14 label boxes are far fewer physical objects, and the 95% target cannot be reached without lowering the threshold to them. Whether some are mislabelled was not established. No label, rule or threshold changed.
+
 ## 2026-11-26: Guobei DINOv2 embedded (job 30652); its SVMs submitted (30657)
 - 304,991 crops, 3,528 s on n4 (16 cores), merged and checked. Guobei ConvNeXt SVMs (30654) still running; ResNet-50 embeddings (30655) running on n3.
 
