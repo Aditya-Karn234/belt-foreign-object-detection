@@ -1,3 +1,9 @@
+## 2026-11-25: Fast plan started; crops mined; Wangjialing embeddings and first SVM results
+- Job 30639 (1920 fold 1 training) cancelled by us while queued; it never ran.
+- Mining (conf >= 0.001, 1280 detectors): job 30642 Wangjialing, A foreign_object 747/769; job 30641 Guobei, A foreign_object 349/499 (both as recorded); 3,441 Guobei detections under 4 px dropped, 0 Wangjialing.
+- CPU embeddings: Wangjialing 30643-30645 done (5,118 crops at conf >= 0.01, each backbone); Guobei 30646-30648 running.
+- Wangjialing SVMs, out-of-fold, operating point 95% of detector-found foreign_object (end-to-end A 706/769 in every case): DINOv2 (30649) hierarchical fa 1.08% [0.69, 1.50], single 1.17% [0.76, 1.64]; ResNet-50 (30650) hierarchical 1.06%, single 0.92%. ConvNeXt-Tiny (30651) running. The differences are within the intervals. Coal/gangue macro-F1 0.84-0.85.
+
 ## 2026-11-25: imgsz 1920 Guobei fold 1 training submitted (job 30639)
 - Project owner: "1, submit fold 1" (continue the recorded experiment after the fold 0 result). The administrator's answer about the deleted jobs has not been seen by Claude. One job, no dependencies, same settings as 30541 / the deleted 30543 (batch 8, 16 cores, 32 GB free-memory threshold, 10% utilisation rule, GPU wait up to 24 h). PBS state Q: 16 cores requested, 10 free.
 

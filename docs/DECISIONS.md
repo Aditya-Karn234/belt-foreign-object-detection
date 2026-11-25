@@ -288,3 +288,15 @@ Each entry records the date, the decision, and the reason.
 - Reason: GPU 1 was at 34% with about 41.7 GB free (22:19, one snapshot) while the evaluation waited; evaluations are short. Cost: the other user's job on that GPU may run slower during it.
 - Effect on results: the predict times of such evaluations are contended and are not used as latency figures. Detections are not expected to change, since weights, input size and thresholds are the same.
 - Implementation: code/eval_detector.sh takes EVAL_MAX_UTIL (default 10); submitted with EVAL_MAX_UTIL=50.
+
+## 2026-11-25: Fast plan for the report (due 2026-11-27 14:30 IST)
+- Decision (project owner: "approve fast plan, word document", on Claude's proposal after the owner stated the deadline):
+  1. The imgsz 1920 experiment stops after Guobei fold 0 and 1280 is kept. This replaces the recorded selection rule for 1920 (2026-11-25), which needed all five folds. The report states: stopped after fold 0 because of the deadline; no foreign_object gain on that fold; inconclusive. Job 30639 (fold 1) cancelled before it started.
+  2. Crop mining therefore uses the 1280 detectors and no longer waits for 1920.
+  3. Not done for the report, stated as future work: fine-tuning (stage 2), belt masks, YOLO11n / YOLO11m accuracy-latency points; the with-fragments comparison only if time allows. Latency on an exclusive L40 only if the GPU is free; otherwise timing is reported with its conditions or left out.
+  4. Kept unchanged: the approved SVM settings, out-of-fold selection, test evaluated once per site with the selected system, cross-site runs both ways with the source-site threshold, audit, compute records.
+  5. If time runs out, weaker backbones are cut before any test rule is touched.
+  6. Claude may submit the CPU jobs and one-off GPU evaluations this plan needs without asking each time; single jobs, no held dependencies.
+- Implementation change: frozen embeddings are computed on CPU (workq) so they do not wait for a GPU. Same model, same preprocessing, float32.
+- Report format: Word document.
+- Set-up choice across sites (fixed 2026-11-25 23:20, after the Wangjialing DINOv2 and ResNet-50 out-of-fold results were seen and before any Guobei classifier result): hierarchical vs single is decided at the chosen backbone by the false-alarm rate averaged over the two sites with equal weight, ties to hierarchical, so both sites use one recipe. The approved settings did not say whether this choice is per site.

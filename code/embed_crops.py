@@ -92,14 +92,32 @@ def main():
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--cpu-smoke", type=int, default=0, help="first N frames on CPU, to --out-dir (no GPU job needed)")
+    ap.add_argument("--cpu", action="store_true", help="run on CPU (PBS workq job)")
+    ap.add_argument("--shard", default="0/1", help="i/n: every n-th frame starting at i; --merge joins the shards")
+    ap.add_argument("--merge", type=int, default=0, help="join N shards into the final files and exit")
     ap.add_argument("--mine-dir"); ap.add_argument("--out-dir")
     a = ap.parse_args()
-    if not a.cpu_smoke and not os.environ.get("CUDA_VISIBLE_DEVICES"):
+    if not (a.cpu_smoke or a.cpu or a.merge) and not os.environ.get("CUDA_VISIBLE_DEVICES"):
         sys.exit("CUDA_VISIBLE_DEVICES not set: source code/gpu_pick.sh first")
-    dev = "cpu" if a.cpu_smoke else "cuda"
+    dev = "cpu" if a.cpu_smoke or a.cpu else "cuda"
+    si, sn = (int(v) for v in a.shard.split("/"))
+    sfx = "" if sn == 1 else "__shard%d" % si
     out = Path(a.out_dir) if a.out_dir else BASE / "runs/embeddings" / a.tag
     out.mkdir(parents=True, exist_ok=True)
     mine = Path(a.mine_dir) if a.mine_dir else BASE / "runs/crop_mining" / a.tag
+    if a.merge:
+        for n in a.models.split(","):
+            R = [np.load(out / ("%s_rows__shard%d__%s.npy" % (a.site, i, n))) for i in range(a.merge)]
+            E = [np.load(out / ("%s__%s__shard%d.npy" % (a.site, n, i))) for i in range(a.merge)]
+            r, e = np.concatenate(R), np.concatenate(E)
+            o = np.argsort(r); r, e = r[o], e[o]
+            want = np.array([i for i, d in enumerate(csv.DictReader(open(mine / (a.site + "_dets.csv")))) if float(d["conf"]) >= a.min_conf])
+            assert (r == want).all() and np.isfinite(e).all()
+            rp = out / (a.site + "_rows.npy")
+            assert not rp.exists() or (np.load(rp) == r).all()
+            np.save(rp, r); np.save(out / ("%s__%s.npy" % (a.site, n)), e)
+            print("merged", a.site, n, e.shape)
+        return
     per = {}
     for i, r in enumerate(csv.DictReader(open(mine / (a.site + "_dets.csv")))):
         if float(r["conf"]) >= a.min_conf:
@@ -108,6 +126,7 @@ def main():
     items = [(img, rows, boxes) for img, (rows, boxes) in per.items()]
     if a.cpu_smoke:
         items = items[:a.cpu_smoke]
+    items = items[si::sn]
     order = np.concatenate([np.array(rows) for _, rows, _ in items])
     pos = {int(r): i for i, r in enumerate(order)}
     assert len(pos) == len(order)
@@ -115,7 +134,7 @@ def main():
     nets = {n: load_model(n).to(dev) for n in names}
     emb = {n: np.full((len(order), nets[n].num_features), np.nan, np.float32) for n in names}
     secs = dict.fromkeys(names, 0.0)
-    workers = 0 if a.cpu_smoke else max(1, int(os.environ.get("NCPUS", "4")) - 2)
+    workers = 0 if dev == "cpu" else max(1, int(os.environ.get("NCPUS", "4")) - 2)
     dl = torch.utils.data.DataLoader(Frames(items), batch_size=None, num_workers=workers)
     t0 = time.time()
     buf_r, buf_x, nbuf = [], [], 0
@@ -141,10 +160,13 @@ def main():
                 print("frame %d/%d  %.0f s" % (k, len(items), time.time() - t0), flush=True)
         if nbuf:
             flush()
-    np.save(out / (a.site + "_rows.npy"), order)
+    if sn == 1:
+        np.save(out / (a.site + "_rows.npy"), order)
     for n in names:
         assert np.isfinite(emb[n]).all() and np.allclose(np.linalg.norm(emb[n], axis=1), 1, atol=1e-3)
-        np.save(out / ("%s__%s.npy" % (a.site, n)), emb[n])
+        np.save(out / ("%s__%s%s.npy" % (a.site, n, sfx)), emb[n])
+        if sn > 1:
+            np.save(out / ("%s_rows%s__%s.npy" % (a.site, sfx, n)), order)
     lock = {r["model"]: r["sha256"] for r in csv.DictReader(open(BASE / "results/backbone_lock.csv")) if r["file"] == "model.safetensors"}
     summ = dict(site=a.site, tag=a.tag, min_conf=a.min_conf, crops=len(order), frames=len(items), total_s=round(time.time() - t0, 1),
                 embed_s_per_model={n: round(v, 1) for n, v in secs.items()}, batch=a.batch, workers=workers, host=platform.node(),
@@ -152,7 +174,7 @@ def main():
                 peak_alloc_mb=round(torch.cuda.max_memory_allocated() / 1048576) if dev == "cuda" else None,
                 versions=dict(python=platform.python_version(), torch=torch.__version__, timm=timm.__version__),
                 backbone_sha256={n: lock[n] for n in names}, crop=dict(margin=MARGIN, max_side=MAX_SIDE, size=SIZE, pad=PAD))
-    (out / (a.site + "_summary.json")).write_text(json.dumps(summ, indent=1))
+    (out / ("%s_summary%s%s.json" % (a.site, sfx, "" if sn == 1 else "__" + "+".join(names)))).write_text(json.dumps(summ, indent=1))
     print("SUMMARY", json.dumps(summ))
 
 
