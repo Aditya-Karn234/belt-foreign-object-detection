@@ -70,6 +70,170 @@ def detector():
     axes[0].legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 0.12), fontsize=7.5, handletextpad=0.2)
     save(fig, "fig_detector_recall")
 
+BACK = [("vit_small_patch14_dinov2.lvd142m", "DINOv2 ViT-S/14", BLUE, "-"), ("resnet50.a1_in1k", "ResNet-50", ORANGE, "--"), ("convnext_tiny.fb_in1k", "ConvNeXt-Tiny", AQUA, "-.")]
+
+
+def curves():
+    """Out-of-fold false-alarm rate against recall of detector-found foreign objects (both distinct-weighted),
+    hierarchical set-up at each backbone's chosen setting; the 95% operating point is marked."""
+    import argparse
+    import numpy as np
+    sys.path.insert(0, str(BASE / "code"))
+    import classify as C
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
+    table = []
+    for ax, (site, lab) in zip(axes, [("guobei", "Guobei"), ("wangjialing", "Wangjialing")]):
+        for b, nm, col, ls in BACK:
+            a = argparse.Namespace(tag="det1280", site=site, backbone=b, fragments=False, min_conf=0.01, mine_dir=None, emb_dir=None, score_dir=None)
+            rp = C.score_path(a).with_suffix(".report.json")
+            if not rp.exists():
+                print("missing", rp.name); continue
+            su = json.loads(rp.read_text())["setups"]["hierarchical"]
+            R, _, g = C.load(a); E = C.Eval(R, g); s = np.load(C.score_path(a))["A_" + su["chosen"]]
+            o = np.argsort(-s, kind="stable")
+            rec = np.cumsum(E.tw[o]) / E.tw.sum()
+            cg = np.where(E.cg & (E.agt >= 0), E.gw[E.agt], 0.0)
+            den = E.gw[np.isin(E.gcls, ["coal", "gangue"])].sum()
+            fa = np.cumsum(cg[o]) / den
+            first = np.unique(rec, return_index=True)[1]
+            ax.plot(rec[first], np.maximum(fa[first], 1e-5) * 100, color=col, ls=ls, lw=1.6, label=nm)
+            t = su["at_chosen"]["threshold"]
+            ok = int((s >= t).sum()) - 1
+            assert abs(fa[ok] - su["at_chosen"]["fa_rate"]) < 1e-9, (fa[ok], su["at_chosen"]["fa_rate"])
+            ax.plot(rec[ok], fa[ok] * 100, "o", ms=6.5, color=col, mec="white", mew=1, zorder=4)
+            for q in (0.5, 0.7, 0.8, 0.85, 0.9, 0.95):
+                i = int(np.searchsorted(rec, q - 1e-9)); table.append([site, b, q, rec[i], fa[i]])
+        ax.set_yscale("log"); ax.set_ylim(0.005, 100); ax.set_xlim(0.4, 1.005); ax.axvline(0.95, color=MUTED, lw=0.7, ls=":")
+        ax.set_yticks([0.01, 0.1, 1, 10, 100]); ax.set_yticklabels(["0.01", "0.1", "1", "10", "100"])
+        ax.set_title(lab, fontsize=9); ax.set_xlabel("Recall of detector-found foreign objects"); ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=0); ax.minorticks_off()
+    axes[0].set_ylabel("Coal and gangue flagged (%)")
+    axes[0].legend(frameon=False, loc="upper left", fontsize=7.5)
+    save(fig, "fig_oof_curves")
+    with open(BASE / "results/oof_recall_fa_curve.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["site", "backbone", "recall_target", "recall_reached", "fa_rate"]); w.writerows([r[:3] + ["%.6f" % r[3], "%.6f" % r[4]] for r in table])
+
+
+CREDIT = "Images: DsCGF (Lv, Wang & Xu, 2024), CC BY 4.0"
+COLS = {"foreign_object": "#d62828", "coal": "#e9b200", "gangue": "#1e9e57", "background": "#666666"}
+
+
+def _sel():
+    import re
+    m = re.findall(r"FINAL SELECTION: backbone=(\S+) setup=(\S+)", (BASE / "docs/DECISIONS.md").read_text())
+    return m[-1]
+
+
+def maps():
+    """t-SNE (perplexity 30, 1000 iterations, PCA init, seed 0) and PCA of out-of-fold crop embeddings of the selected backbone:
+    every foreign_object crop plus an equal-size random sample (seed 0) of coal, gangue and background, per site and both."""
+    import argparse
+    import numpy as np
+    from sklearn.decomposition import PCA
+    from sklearn.manifold import TSNE
+    sys.path.insert(0, str(BASE / "code"))
+    import classify as C
+    back = _sel()[0]; P = {}
+    for site in ("guobei", "wangjialing"):
+        a = argparse.Namespace(tag="det1280", site=site, backbone=back, fragments=False, min_conf=0.01, mine_dir=None, emb_dir=None, score_dir=None)
+        R, X, _ = C.load(a); lab = np.array([r["label"] for r in R]); rng = np.random.default_rng(0)
+        n = int((lab == "foreign_object").sum()); idx = []
+        for c in COLS:
+            i = np.where(lab == c)[0]
+            idx += (i if c == "foreign_object" else np.sort(rng.choice(i, min(n, len(i)), replace=False))).tolist()
+        P[site] = (X[idx], lab[idx]); print(site, n, {c: int((lab[idx] == c).sum()) for c in COLS})
+    for kind in ("tsne", "pca"):
+        fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.7))
+        for ax, (sites, t) in zip(axes, ((["guobei"], "Guobei"), (["wangjialing"], "Wangjialing"), (["guobei", "wangjialing"], "Both sites"))):
+            X = np.concatenate([P[q][0] for q in sites]); lab = np.concatenate([P[q][1] for q in sites]); st = np.concatenate([[q] * len(P[q][1]) for q in sites])
+            Y = TSNE(2, perplexity=30, max_iter=1000, init="pca", random_state=0, n_jobs=8).fit_transform(X) if kind == "tsne" else PCA(2, random_state=0).fit_transform(X)
+            o = np.random.default_rng(0).permutation(len(Y))
+            if len(sites) == 1:
+                for c, m in (("background", "x"), ("coal", "s"), ("gangue", "^"), ("foreign_object", "o")):
+                    q = o[lab[o] == c]; ax.scatter(Y[q, 0], Y[q, 1], s=5, marker=m, c=COLS[c], lw=0.5 if m == "x" else 0, alpha=0.75, label=c.replace("_", " "))
+                if sites == ["guobei"]:
+                    han = ax.get_legend_handles_labels()
+            else:
+                for q_, m in (("guobei", "o"), ("wangjialing", "^")):
+                    q = o[st[o] == q_]; ax.scatter(Y[q, 0], Y[q, 1], s=5, marker=m, lw=0, alpha=0.75, c=[COLS[c] for c in lab[q]])
+                ax.text(0.02, 0.98, "circle: Guobei, triangle: Wangjialing", transform=ax.transAxes, fontsize=5.8, va="top", color=MUTED)
+            ax.set_title(t, fontsize=9); ax.set_xticks([]); ax.set_yticks([])
+        fig.legend(*han, loc="lower center", ncol=4, frameon=False, fontsize=8, markerscale=2.2, bbox_to_anchor=(0.5, -0.07)); fig.tight_layout(w_pad=0.4)
+        save(fig, "fig_" + kind)
+
+
+def _test(pair):
+    rows = list(csv.DictReader(open(BASE / "runs/svm/test" / (pair + "_detections.csv"))))
+    mine = {(r["frame"], r["x0"], r["y0"], r["x1"], r["y1"]): r for r in csv.DictReader(open(BASE / "runs/crop_mining/test" / (pair + "_dets.csv")))}
+    gts = {}
+    for g in csv.DictReader(open(BASE / "runs/crop_mining/test" / (pair + "_gts.csv"))):
+        gts.setdefault(g["frame"], []).append((g["gt"], g["class"], [float(v) for v in g["gt_key"].split(":")[1].split(",")]))
+    for r in rows:
+        m = mine[(r["frame"], r["x0"], r["y0"], r["x1"], r["y1"])]
+        r.update(a_gt=m["a_gt"], b_gts=m["b_gts"], img=m["img"], box=[float(r[k]) for k in ("x0", "y0", "x1", "y1")], s=float(r["fo_score"]), fl=r["flag"] == "1")
+    return rows, gts
+
+
+def _pick(pair):
+    """Fixed selection rules (docs/DECISIONS.md); returns {title: (frame, focus box or None)}."""
+    import numpy as np
+    rows, gts = _test(pair); rng = np.random.default_rng(0); out = []
+    hitA = {(r["frame"], r["a_gt"]) for r in rows if r["fl"] and r["a_class"] == "foreign_object"}
+    hitB = {(r["frame"], j) for r in rows if r["fl"] for j in r["b_gts"].split(";") if j}
+    fo = [(f, g, b) for f in sorted(gts, key=int) for g, c, b in gts[f] if c == "foreign_object"]
+    fr = sorted({f for f, _, _ in fo}, key=int)
+    for f in rng.choice(fr, 2, replace=False):
+        out.append(("Random frame with a foreign object", str(f), None))
+    top = lambda q: max(q, key=lambda r: r["s"]) if q else None
+    r = top([r for r in rows if r["fl"] and r["a_class"] == "foreign_object"]); out.append(("Highest-scoring correct alarm", r["frame"], r["box"])) if r else None
+    miss = [x for x in fo if (x[0], x[1]) not in hitA and (x[0], x[1]) not in hitB]
+    if miss:
+        f, g, b = miss[int(rng.integers(len(miss)))]; out.append(("Missed foreign object (random of %d)" % len(miss), f, b))
+    r = top([r for r in rows if r["fl"] and r["a_class"] in ("coal", "gangue")]); out.append(("Highest-scoring false alarm on %s" % r["a_class"], r["frame"], r["box"])) if r else None
+    r = top([r for r in rows if r["fl"] and r["a_class"] == "" and not r["b_gts"]]); out.append(("Highest-scoring unmatched alarm", r["frame"], r["box"])) if r else None
+    q = [x for x in fo if (x[0], x[1]) in hitB and (x[0], x[1]) not in hitA]
+    if q:
+        f, g, b = q[int(rng.integers(len(q)))]; out.append(("Caught under rule B only (random of %d)" % len(q), f, b))
+    return rows, gts, out
+
+
+def gallery():
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    for pair in ("guobei_on_guobei", "wangjialing_on_wangjialing", "guobei_on_wangjialing", "wangjialing_on_guobei"):
+        if not (BASE / "runs/svm/test" / (pair + "_detections.csv")).exists():
+            print("missing", pair); continue
+        rows, gts, picks = _pick(pair); tgt = pair.split("_on_")[1]
+        img = {}
+        for p in (BASE / "data_yolo" / tgt / "sets/test/images").iterdir():
+            img[str(int(p.stem.rsplit("_", 1)[1]))] = p
+        n = len(picks); nc = 4; nr = -(-n // nc)
+        fig, axes = plt.subplots(nr, nc, figsize=(7.4, 1.95 * nr)); axes = axes.ravel()
+        for ax in axes[n:]:
+            ax.axis("off")
+        for ax, (t, f, foc) in zip(axes, picks):
+            im = Image.open(img[f]).convert("RGB"); W, H = im.size
+            if foc is None:
+                x0, y0, x1, y1 = 0, 0, W, H
+            else:
+                cx, cy = (foc[0] + foc[2]) / 2, (foc[1] + foc[3]) / 2; h = min(max(max(foc[2] - foc[0], foc[3] - foc[1]) * 1.6, 0.25 * W) * 0.75, H); w = min(h / 0.75, W)
+                x0 = min(max(cx - w / 2, 0), W - w); y0 = min(max(cy - h / 2, 0), H - h); x1, y1 = x0 + w, y0 + h
+            view = im.crop((int(x0), int(y0), int(x1), int(y1)))
+            view.thumbnail((1100, 1100)); ax.imshow(view, extent=(x0, x1, y1, y0)); ax.set_xlim(x0, x1); ax.set_ylim(y1, y0)
+            hit = {r["a_gt"] for r in rows if r["frame"] == f and r["fl"]} | {j for r in rows if r["frame"] == f and r["fl"] for j in r["b_gts"].split(";") if j}
+            for r in rows:
+                if r["frame"] != f or float(r["conf"]) < 0.05 and not r["fl"]:
+                    continue
+                c = "foreign_object" if r["fl"] else r["cls"]
+                if c == "background":
+                    continue
+                b = r["box"]; ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, ec=COLS[c], lw=1.3 if r["fl"] else 0.6, zorder=3 if r["fl"] else 2))
+            for g, c, b in gts.get(f, []):
+                if c == "foreign_object" and g not in hit:
+                    ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, ec="#00e5ff", lw=1.3, ls="--", zorder=4))
+            ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t + "\nframe %s" % f, fontsize=5.8, pad=2)
+        fig.text(0.01, -0.01, "Red: foreign-object alarm; yellow: coal; green: gangue; dashed cyan: missed foreign object. " + CREDIT, fontsize=5.8, color=MUTED, va="top"); fig.tight_layout(pad=0.4)
+        save(fig, "fig_gallery_" + pair)
+
 
 if __name__ == "__main__":
     for n in sys.argv[1:]:

@@ -1,3 +1,7 @@
+## 2026-11-26: Guobei cross-fitted breakdown; report figures code
+- Why the cross-fitted end-to-end A is 230/499 (DINOv2 hierarchical rbf_10, held fixed): with the threshold from the other four folds, fold 0 catches 77 of the 175 boxes the detector found (pooled threshold: 151), while folds 1-4 catch every box the detector found (24, 40, 20, 69). ConvNeXt linear_10 gives the same counts. The end-to-end misses outside fold 0 are detector misses (folds 1 and 3: 24/65 and 20/75 found).
+- code/make_figures.py: `curves` drawn (results/oof_recall_fa_curve.csv; asserted equal to the report's false-alarm rate at the operating point; ResNet-50 Guobei still missing). `maps` and `gallery` written, not yet run.
+
 ## 2026-11-26: Guobei ConvNeXt-Tiny SVMs (job 30654); final-test job script
 - Job 30654 (n3, 16 cores, 1:37:19, exit 0). Out-of-fold, conf >= 0.01: hierarchical (linear C=10) fa 27.04%, single (linear C=10) 25.00%; end-to-end A 304/499 both, B 363/499 both; unmatched alarms 7,960 and 6,887 over 8,357 frames; macro-F1 0.659 and 0.590. Cross-fitted (threshold and settings from the other four folds): A 230/499 both, coal+gangue instances flagged 14.4% and 14.5%. The cross-fitted DINOv2 numbers are A 230/499 both, flagged 11.3% (hierarchical) and 8.9% (single): the threshold from the other folds misses the hard boxes of fold 0, so it does not reach 95% there.
 - Two-site average of hierarchical fa so far: DINOv2 9.28%, ConvNeXt 14.00%; ResNet-50 needs its Guobei run (30655 embeddings, then SVMs). The rule is unchanged.
