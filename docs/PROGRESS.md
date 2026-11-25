@@ -1,3 +1,6 @@
+## 2026-11-25: Wangjialing ConvNeXt-Tiny SVMs done (job 30651)
+- Out-of-fold at the 95% operating point: hierarchical fa 0.96%, single 0.88%; end-to-end A 706/769 and 706/769. All three Wangjialing backbones are now scored; Guobei embeddings are still running.
+
 ## 2026-11-25: Guobei DINOv2 embeddings moved to a faster node; python-docx installed
 - Job 30646 (node n6) cancelled by us after about 16 min: about 1 core of work in 40 allocated, cause not established (n5 and n7 jobs also slow, n3 and n4 normal). Resubmitted as 30652 (16 cores, node n4). 30647 (ResNet-50, n7) left running.
 - python-docx 1.2.0 (with lxml 6.1.3) installed into env311 from the login node; lock file updated; torch and timm versions unchanged.
