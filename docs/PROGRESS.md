@@ -1,3 +1,8 @@
+## 2026-11-25: imgsz 1920 Guobei fold 0 trained; the remaining 1920 jobs were deleted by root
+- Job 30541 (train Guobei fold 0, imgsz 1920, batch 8): exit 0, 100 epochs, walltime 6 h 59 min 29 s including 778 s GPU wait; train call 24,238.5 s (1280 fold 0: 7,443.9 s, not a controlled comparison because the GPU was shared with other jobs and the batch differs); peak GPU memory 20,512 MB allocated / 25,672 MB reserved. Weights last.pt. Ledger updated.
+- PBS server log: at 15:29:24 on 2026-11-25 root@rachel deleted jobs 30542 (fold 0 evaluation) and 30543 (fold 1 training) while both were held on dependencies; 30544-30550 were then deleted by dependency. None of them ran. Root also deleted jobs 30456, 30458 and 30443 within the next 80 s (30444 went by dependency). The log gives no reason.
+- Not resubmitted: the deletion was an administrator action, so the owner is to ask the administrator first. No 1920 evaluation exists yet and the selection rule has not been applied.
+
 ## 2026-11-25: Detector input-size experiment submitted (imgsz 1920, Guobei folds 0-4)
 - Decisions recorded (fragments excluded from the main setup; rule B unchanged; 1920 experiment and its selection rule fixed before any run). code/train_detector.py run name gets an imgsz suffix when not 1280; code/train_detector.sh and code/eval_detector.sh accept free-memory, wait and IMGSZ overrides (defaults unchanged).
 - Submitted as one serial chain: training 30541, 30543, 30545, 30547, 30549 (folds 0-4; batch 8; GPU free-memory threshold 32 GB; GPU wait up to 24 h), each followed by its evaluation 30542, 30544, 30546, 30548, 30550. afterok dependencies: a failure cancels the jobs after it.

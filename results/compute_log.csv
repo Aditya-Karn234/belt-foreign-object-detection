@@ -57,3 +57,4 @@ job_id,job_name,queue,purpose,node,ncpus_req,mem_req_gb,ngpus_req,queued,started
 30471,audit-fo,workq,"foreign-object audit, validation folds",rachel-n1,1,16.0,0,2026-11-24 22:47:42,2026-11-25 02:53:31,2026-11-25 02:58:36,00:05:03,303,00:01:27,50,0.15,0,0.0,0.084,2026-11-25 10:22:06,tracejob
 30472,audit-smoke,workq,foreign-object audit smoke test,rachel-n1,1,16.0,0,2026-11-24 22:49:04,2026-11-24 22:49:04,2026-11-24 22:51:03,00:01:57,117,00:00:20,20,0.06,0,0.0,0.033,2026-11-25 10:22:09,tracejob
 30539,audit-cr,workq,"foreign-object audit, crediting detections",rachel-n1,1,16.0,0,2026-11-25 10:23:06,2026-11-25 10:23:06,2026-11-25 10:33:44,00:10:30,630,00:00:08,4,0.22,0,0.0,0.175,2026-11-25 10:34:49,tracejob
+30541,det-gu-f0-19,gpu,train Guobei fold 0 yolo11s imgsz 1920 batch 8,rachel-gpu,16,64.0,1,2026-11-25 10:39:02,2026-11-25 10:39:02,2026-11-25 17:38:33,06:59:29,25169,21:29:16,425,52.43,0,6.991,111.862,2026-11-25 20:31:37,tracejob
