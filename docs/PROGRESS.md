@@ -1,3 +1,6 @@
+## 2026-11-26: Correction (ResNet-50 job 30647)
+- The entry below says the first frame came only after 52 min. Wrong: the log shows its first frame within the first few minutes, and no shard had reached its 500th frame when it was cancelled at about 52 min. The cause of the slowness on n5, n6 and n7 is not established. Ledger rows for 30648 and 30647 were added after that commit.
+
 ## 2026-11-26: Guobei ConvNeXt-Tiny embedded; ResNet-50 moved off node n7
 - Job 30648 (n3, 32 cores): 304,991 crops at conf >= 0.01, 2,997 s, merged and checked (finite; row list equals the mined detections).
 - 30647 (ResNet-50, n7) cancelled by us: about 1.5 cores of work in 40 allocated, first frame only after 52 min. Resubmitted as 30655.rachel on n3 (16 cores). Guobei ConvNeXt SVMs submitted as 30654.rachel.
