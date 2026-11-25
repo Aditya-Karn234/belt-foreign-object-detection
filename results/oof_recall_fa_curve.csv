@@ -5,6 +5,12 @@ guobei,vit_small_patch14_dinov2.lvd142m,0.8,0.800000,0.001976
 guobei,vit_small_patch14_dinov2.lvd142m,0.85,0.851020,0.093191
 guobei,vit_small_patch14_dinov2.lvd142m,0.9,0.900000,0.121830
 guobei,vit_small_patch14_dinov2.lvd142m,0.95,0.951020,0.174911
+guobei,resnet50.a1_in1k,0.5,0.506803,0.000003
+guobei,resnet50.a1_in1k,0.7,0.700000,0.001162
+guobei,resnet50.a1_in1k,0.8,0.800000,0.048974
+guobei,resnet50.a1_in1k,0.85,0.851020,0.239825
+guobei,resnet50.a1_in1k,0.9,0.900000,0.420789
+guobei,resnet50.a1_in1k,0.95,0.951020,0.634130
 guobei,convnext_tiny.fb_in1k,0.5,0.500476,0.000043
 guobei,convnext_tiny.fb_in1k,0.7,0.701905,0.004642
 guobei,convnext_tiny.fb_in1k,0.8,0.801633,0.059298

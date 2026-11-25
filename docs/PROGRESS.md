@@ -1,3 +1,8 @@
+## 2026-11-26: Guobei ResNet-50 SVMs (job 30675); final selection recorded; test jobs submitted
+- Job 30675 (n3, 32 cores, 1:50:38, exit 0): out-of-fold hierarchical (rbf C=100) fa 63.41%, single (rbf C=10) 44.54%; end-to-end A 304/499 both, B 372/499 and 368/499; unmatched alarms 19,956 and 16,136. At lower recall targets the same scores are far better (0.12% at 70%, 4.9% at 80%), so ResNet-50 breaks down on the same hard boxes as the other backbones rather than everywhere.
+- Final selection (docs/DECISIONS.md): DINOv2, single SVM, per-site out-of-fold settings. results/oof_recall_fa_curve.csv now has all three backbones.
+- Test jobs submitted (code/final_test.sh) after the selection was committed; IDs in the next entry.
+
 ## 2026-11-26: Guobei ResNet-50 embedded (job 30655); its SVMs submitted (30675.rachel)
 - 304,991 crops x 2,048, 7,288 s on n3 (16 cores), exit 0, merged and checked (finite; row list equals the mined detections). SVMs submitted with 32 cores on n3 (the earlier runs used 16; only the speed differs).
 
