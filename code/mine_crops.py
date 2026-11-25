@@ -61,6 +61,52 @@ def rule_b_pairs(dets, gts, det_to, ioa_thr=0.5):
     return pairs, frags
 
 
+def write_frame(wd, wg, n, site, fold, frame, group, purged, img, dets, gts):
+    """Rows for one frame (detections sorted by confidence). n: Counter."""
+    with Image.open(img) as im:
+        W, H = im.size
+    w = np.clip(dets[:, 2], 0, W) - np.clip(dets[:, 0], 0, W); h = np.clip(dets[:, 3], 0, H) - np.clip(dets[:, 1], 0, H)
+    ok = (w >= MIN_SIDE) & (h >= MIN_SIDE)
+    n["dropped_small"] += int((~ok).sum())
+    dets = dets[ok]
+    used, det_to = match(dets, gts, 0.5)
+    pairs, frags = rule_b_pairs(dets, gts, det_to)
+    caught, used2, frags2 = rule_b(dets, gts, 0.5)
+    mine = used.copy()
+    for _, j in pairs:
+        mine[j] = True
+    assert (mine == caught).all() and (used == used2).all() and frags == frags2
+    by_det = {}
+    for i, j in pairs:
+        by_det.setdefault(i, []).append(j)
+    M = iou_matrix(dets[:, :4], np.array([g[1:] for g in gts]).reshape(-1, 4))
+    for j, g in enumerate(gts):
+        wg.writerow(dict(site=site, fold=fold, frame=frame, group=group, gt=j, gt_key=key(g), **{"class": g[0]}))
+        n["gt_" + g[0]] += 1
+    for i, d in enumerate(dets):
+        bj = int(M[i].argmax()) if M.shape[1] else -1
+        bi = float(M[i, bj]) if bj >= 0 else 0.0
+        bc = gts[bj][0] if bj >= 0 else ""
+        if bi >= 0.5:
+            label = bc
+        elif i in frags:
+            label = "fragment"
+        elif bi < 0.1:
+            label = "background"
+        else:
+            label = "excluded"
+        n[label] += 1
+        t = int(det_to[i])
+        if t >= 0:
+            n["A_" + gts[t][0]] += 1
+        wd.writerow(dict(site=site, fold=fold, frame=frame, group=group, purged_for=purged,
+                         img=str(img.relative_to(BASE)), img_w=W, img_h=H,
+                         x0=repr(float(d[0])), y0=repr(float(d[1])), x1=repr(float(d[2])), y1=repr(float(d[3])),
+                         conf=repr(float(d[4])), best_iou="%.4f" % bi, best_class=bc, label=label,
+                         a_gt=t if t >= 0 else "", a_class=gts[t][0] if t >= 0 else "",
+                         b_gts=";".join(map(str, by_det.get(i, []))), gt_key=key(gts[bj]) if bi >= 0.5 else (key(gts[by_det[i][0]]) if label == "fragment" else "")))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True)
@@ -85,49 +131,7 @@ def main():
                 sys.exit("%s fold %d: frames in set %d, in cv_folds %d, differ" % (a.site, k, len(frames), len(want)))
             for frame, dets, gts, _ in per_frame:
                 img = BASE / "data_yolo" / a.site / "sets" / st / "images" / ("%s_%07d.jpg" % (a.site, frame))
-                with Image.open(img) as im:
-                    W, H = im.size
-                w = np.clip(dets[:, 2], 0, W) - np.clip(dets[:, 0], 0, W); h = np.clip(dets[:, 3], 0, H) - np.clip(dets[:, 1], 0, H)
-                ok = (w >= MIN_SIDE) & (h >= MIN_SIDE)
-                n["dropped_small"] += int((~ok).sum())
-                dets = dets[ok]
-                used, det_to = match(dets, gts, 0.5)
-                pairs, frags = rule_b_pairs(dets, gts, det_to)
-                caught, used2, frags2 = rule_b(dets, gts, 0.5)
-                mine = used.copy()
-                for _, j in pairs:
-                    mine[j] = True
-                assert (mine == caught).all() and (used == used2).all() and frags == frags2
-                by_det = {}
-                for i, j in pairs:
-                    by_det.setdefault(i, []).append(j)
-                M = iou_matrix(dets[:, :4], np.array([g[1:] for g in gts]).reshape(-1, 4))
-                row = cv[frame]
-                for j, g in enumerate(gts):
-                    wg.writerow(dict(site=a.site, fold=k, frame=frame, group=row["group"], gt=j, gt_key=key(g), **{"class": g[0]}))
-                    n["gt_" + g[0]] += 1
-                for i, d in enumerate(dets):
-                    bj = int(M[i].argmax()) if M.shape[1] else -1
-                    bi = float(M[i, bj]) if bj >= 0 else 0.0
-                    bc = gts[bj][0] if bj >= 0 else ""
-                    if bi >= 0.5:
-                        label = bc
-                    elif i in frags:
-                        label = "fragment"
-                    elif bi < 0.1:
-                        label = "background"
-                    else:
-                        label = "excluded"
-                    n[label] += 1
-                    t = int(det_to[i])
-                    if t >= 0:
-                        n["A_" + gts[t][0]] += 1
-                    wd.writerow(dict(site=a.site, fold=k, frame=frame, group=row["group"], purged_for=row["purged_for"],
-                                     img=str(img.relative_to(BASE)), img_w=W, img_h=H,
-                                     x0=repr(float(d[0])), y0=repr(float(d[1])), x1=repr(float(d[2])), y1=repr(float(d[3])),
-                                     conf=repr(float(d[4])), best_iou="%.4f" % bi, best_class=bc, label=label,
-                                     a_gt=t if t >= 0 else "", a_class=gts[t][0] if t >= 0 else "",
-                                     b_gts=";".join(map(str, by_det.get(i, []))), gt_key=key(gts[bj]) if bi >= 0.5 else (key(gts[by_det[i][0]]) if label == "fragment" else "")))
+                write_frame(wd, wg, n, a.site, k, frame, cv[frame]["group"], cv[frame]["purged_for"], img, dets, gts)
             print(a.site, "fold", k, "frames", len(per_frame), flush=True)
     for c in sorted(n):
         print("%-22s %d" % (c, n[c]))
