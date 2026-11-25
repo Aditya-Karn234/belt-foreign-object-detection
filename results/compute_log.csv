@@ -71,3 +71,4 @@ job_id,job_name,queue,purpose,node,ncpus_req,mem_req_gb,ngpus_req,queued,started
 30651,svm-wa,workq,SVM Wangjialing ConvNeXt-Tiny,rachel-n5,8,32.0,0,2026-11-25 23:17:37,2026-11-25 23:17:37,2026-11-25 23:36:47,00:19:07,1147,00:02:20,14,1.41,0,0.0,2.549,2026-11-25 23:39:35,tracejob
 30648,emb-gu-cnxt,workq,CPU embeddings Guobei ConvNeXt-Tiny,rachel-n3,32,64.0,0,2026-11-25 23:13:15,2026-11-25 23:16:17,2026-11-26 00:06:16,00:49:57,2997,23:54:13,3013,24.92,0,0.0,26.64,2026-11-26 00:08:08,tracejob
 30647,emb-gu-rn50,workq,"CPU embeddings Guobei ResNet-50 (cancelled by us, very slow on node n7)",rachel-n7,40,80.0,0,2026-11-25 23:13:15,2026-11-25 23:13:15,2026-11-26 00:07:13,00:53:55,3235,01:04:24,155,16.77,271,0.0,35.944,2026-11-26 00:08:10,tracejob
+30652,emb-gu-dino,workq,CPU embeddings Guobei DINOv2,rachel-n4,16,48.0,0,2026-11-25 23:29:29,2026-11-25 23:29:29,2026-11-26 00:28:18,00:58:48,3528,14:00:47,1492,7.53,0,0.0,15.68,2026-11-26 00:28:47,tracejob

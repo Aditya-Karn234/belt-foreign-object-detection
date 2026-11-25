@@ -1,3 +1,6 @@
+## 2026-11-26: Guobei DINOv2 embedded (job 30652); its SVMs submitted (30657)
+- 304,991 crops, 3,528 s on n4 (16 cores), merged and checked. Guobei ConvNeXt SVMs (30654) still running; ResNet-50 embeddings (30655) running on n3.
+
 ## 2026-11-26: Correction (ResNet-50 job 30647)
 - The entry below says the first frame came only after 52 min. Wrong: the log shows its first frame within the first few minutes, and no shard had reached its 500th frame when it was cancelled at about 52 min. The cause of the slowness on n5, n6 and n7 is not established. Ledger rows for 30648 and 30647 were added after that commit.
 
