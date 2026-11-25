@@ -9,5 +9,5 @@
 set -euo pipefail
 cd /home/jamimamul.10894/coal_gangue_detection_classification
 source code/pbs_common.sh
-GPU_MIN_FREE_MB=24000 GPU_WAIT_S=28800 source code/gpu_pick.sh
+GPU_MIN_FREE_MB=${TRAIN_MIN_FREE_MB:-24000} GPU_WAIT_S=${TRAIN_WAIT_S:-28800} source code/gpu_pick.sh
 env311/bin/python code/train_detector.py --site "$SITE" --fold "$FOLD" --model "${MODEL:-yolo11s}" ${EXTRA:-}

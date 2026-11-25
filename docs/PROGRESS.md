@@ -1,3 +1,7 @@
+## 2026-11-25: Detector input-size experiment submitted (imgsz 1920, Guobei folds 0-4)
+- Decisions recorded (fragments excluded from the main setup; rule B unchanged; 1920 experiment and its selection rule fixed before any run). code/train_detector.py run name gets an imgsz suffix when not 1280; code/train_detector.sh and code/eval_detector.sh accept free-memory, wait and IMGSZ overrides (defaults unchanged).
+- Submitted as one serial chain: training 30541, 30543, 30545, 30547, 30549 (folds 0-4; batch 8; GPU free-memory threshold 32 GB; GPU wait up to 24 h), each followed by its evaluation 30542, 30544, 30546, 30548, 30550. afterok dependencies: a failure cancels the jobs after it.
+
 ## 2026-11-25: Foreign-object audit on the validation folds; corrections to the 2026-11-24 evaluation summary
 - Jobs: 30467 / 30468 Wangjialing folds 3 / 4 evals (waited 3,089 s / 13,874 s for a GPU; A 179/187, B 185/187; A 188/193, B 192/193); 30472 audit smoke test (its images went to the compute node's /tmp, counts checked from the log); 30471 code/audit_fo.py; 30539 code/audit_credit.py (which detections earn each B credit). All exit 0, in the ledger.
 - Totals at conf 0.001, detector-only: Guobei A 349/499 (distinct label boxes 74/112), B 436/499 (95/112); Wangjialing A 747/769, B 761/769.

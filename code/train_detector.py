@@ -43,7 +43,7 @@ def main():
     from ultralytics import YOLO
 
     data = BASE / "data_yolo" / a.site / ("full.yaml" if a.fold == "all" else "fold%s.yaml" % int(a.fold))
-    name = "%s_fold%s_%s" % (a.site, a.fold, a.model)
+    name = "%s_fold%s_%s" % (a.site, a.fold, a.model) + ("" if a.imgsz == 1280 else "_%d" % a.imgsz)
     run_dir = BASE / "runs/detector" / name
     if run_dir.exists():
         sys.exit("run directory exists, refusing to overwrite: %s" % run_dir)
