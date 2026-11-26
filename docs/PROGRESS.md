@@ -1,3 +1,7 @@
+## 2026-11-26: Report lists filled with page numbers
+- Project owner chose to download LibreOffice to lay out the report. LibreOffice 26.8.3 needs a newer C library than this login node has, so 7.6.7.2 was used: official RPM tarball from downloadarchive.documentfoundation.org, SHA-256 3dee69f6...9f20 matched the published file, unpacked without root into ~/tools/lo (outside the project and /apps). Liberation Serif 2.1.5 (metric-compatible with Times New Roman) installed into ~/.local/share/fonts.
+- Contents, list of figures and list of tables are now fixed entries whose page numbers come from the rendered PDF (78 headings and captions; a second render gave the same pages). 36 pages, Letter size, as in the reference reports. Heading font fixed (it fell back to a sans-serif theme font).
+
 ## 2026-11-26: Report built for submission
 - Project owner: "make the report we don't have time we can edit it later ourselves". Final Word file built outside the repository (Chapters 1-5, appendix with compute records and PCA maps, 34 references, 12 images, 17 tables). Method statements checked against the code (unit-length embeddings, flips plus default Ultralytics augmentation; the sentence was corrected). Tables set to page width with repeating header rows.
 
