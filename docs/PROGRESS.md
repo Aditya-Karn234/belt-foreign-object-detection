@@ -1,3 +1,6 @@
+## 2026-11-26: Report built for submission
+- Project owner: "make the report we don't have time we can edit it later ourselves". Final Word file built outside the repository (Chapters 1-5, appendix with compute records and PCA maps, 34 references, 12 images, 17 tables). Method statements checked against the code (unit-length embeddings, flips plus default Ultralytics augmentation; the sentence was corrected). Tables set to page width with repeating header rows.
+
 ## 2026-11-26: README; first full report draft
 - README.md written (project owner asked for it): method, test results, layout, steps, licences. No dataset images and no author names other than the commit author.
 - Report figures: fig_pipeline added (first random frame of the Wangjialing-Wangjialing gallery, frame 1144; the recorded rule did not name a frame). The nearest-neighbour grids approved on 2026-11-24 are not made (time; future work).
